@@ -1,0 +1,236 @@
+{
+    "schema_version": 2,
+    "name": "qwen35_orig@hmmt_nov25",
+    "dataset_name": "hmmt_nov25",
+    "dataset_pretty_name": "HMMT-Nov-2025",
+    "dataset_description": "\n## Overview\n\nHMMT November 2025 (MathArena) is a challenging evaluation benchmark derived from the Harvard-MIT Mathematics Tournament (HMMT) November 2025 competition, one of the most prestigious and difficult high school math contests globally. It is a different contest from HMMT February 2025 (`hmmt25`).\n\n## Task Description\n\n- **Task Type**: Competition Mathematics Problem Solving\n- **Input**: HMMT-level mathematical problem\n- **Output**: Answer with step-by-step reasoning\n- **Domain**: Algebra, Combinatorics, Geometry, and Number Theory\n\n## Key Features\n\n- 30 problems from the HMMT November 2025 competition\n- Sourced from the MathArena `hmmt_nov_2025` dataset and mirrored on ModelScope\n- Highly challenging competition-level problems\n- Tests advanced mathematical reasoning\n- Represents elite high school mathematics difficulty\n\n## Evaluation Notes\n\n- Default configuration loads `evalscope/hmmt_nov_2025` from ModelScope and evaluates the `train` split\n- Default configuration uses **0-shot** evaluation\n- Answers should be formatted within `\\boxed{}` for proper extraction\n- Numeric accuracy uses mathematical equivalence checking for integers, fractions, decimals, and symbolic expressions\n- No additional runtime dependencies are required\n",
+    "model_name": "qwen35_orig",
+    "metrics": [
+        {
+            "identity": {
+                "name": "accuracy",
+                "aggregation": "mean",
+                "dimensions": {}
+            },
+            "legacy_name": null,
+            "num": 30,
+            "num_correct": 24,
+            "score": 0.8,
+            "macro_score": 0.8,
+            "categories": [
+                {
+                    "name": [
+                        "default"
+                    ],
+                    "num": 30,
+                    "num_correct": 24,
+                    "score": 0.8,
+                    "macro_score": 0.8,
+                    "subsets": [
+                        {
+                            "name": "default",
+                            "score": 0.8,
+                            "num": 30,
+                            "num_correct": 24,
+                            "metadata": null,
+                            "is_aggregate": false
+                        }
+                    ]
+                }
+            ],
+            "semantics": {
+                "semantic_id": "quality.accuracy.ratio",
+                "metric_name": "Accuracy",
+                "display_name": null,
+                "kind": "quality",
+                "direction": "higher_is_better",
+                "raw_unit": null,
+                "value_range": {
+                    "min": 0.0,
+                    "max": 1.0
+                },
+                "display_kind": "percent",
+                "display_multiplier": 100.0,
+                "display_unit": "%",
+                "display_precision": 1
+            }
+        }
+    ],
+    "analysis": "N/A",
+    "perf_metrics": {
+        "summary": {
+            "n_samples": 30,
+            "latency": {
+                "mean": 1236.998487,
+                "std": 619.465511,
+                "min": 271.16177,
+                "25%": 727.786349,
+                "50%": 1114.572558,
+                "75%": 1803.350155,
+                "90%": 2142.414751,
+                "99%": 2250.178905,
+                "max": 2286.458483
+            },
+            "throughput": {
+                "avg_output_tps": 28.56,
+                "avg_req_ps": 0.0008
+            },
+            "usage": {
+                "input_tokens": {
+                    "mean": 128.8,
+                    "std": 37.523694,
+                    "min": 59.0,
+                    "25%": 101.25,
+                    "50%": 129.0,
+                    "75%": 157.25,
+                    "90%": 175.1,
+                    "99%": 206.49,
+                    "max": 212.0
+                },
+                "output_tokens": {
+                    "mean": 35329.8,
+                    "std": 18852.264436,
+                    "min": 7149.0,
+                    "25%": 20224.75,
+                    "50%": 30890.0,
+                    "75%": 52532.75,
+                    "90%": 65536.0,
+                    "99%": 65536.0,
+                    "max": 65536.0
+                },
+                "total_tokens": {
+                    "mean": 35458.6,
+                    "std": 18852.273699,
+                    "min": 7295.0,
+                    "25%": 20328.75,
+                    "50%": 31037.0,
+                    "75%": 52629.5,
+                    "90%": 65641.5,
+                    "99%": 65718.85,
+                    "max": 65729.0
+                },
+                "total_input_tokens": 3864,
+                "total_output_tokens": 1059894,
+                "total_tokens_count": 1063758
+            }
+        },
+        "coverage": {
+            "requests_with_metrics": 30,
+            "total_requests": 30
+        },
+        "metric_semantics": {
+            "n_samples": {
+                "semantic_id": "diagnostic.count.items",
+                "metric_name": "Samples",
+                "display_name": null,
+                "kind": "diagnostic",
+                "direction": "none",
+                "raw_unit": null,
+                "value_range": null,
+                "display_kind": "number",
+                "display_multiplier": null,
+                "display_unit": null,
+                "display_precision": 0
+            },
+            "latency": {
+                "semantic_id": "perf.latency.seconds",
+                "metric_name": "Latency",
+                "display_name": null,
+                "kind": "quality",
+                "direction": "lower_is_better",
+                "raw_unit": "s",
+                "value_range": null,
+                "display_kind": "number",
+                "display_multiplier": null,
+                "display_unit": "s",
+                "display_precision": 3
+            },
+            "throughput.avg_output_tps": {
+                "semantic_id": "perf.throughput.tokens_per_second",
+                "metric_name": "Output Throughput",
+                "display_name": null,
+                "kind": "quality",
+                "direction": "higher_is_better",
+                "raw_unit": "tok/s",
+                "value_range": null,
+                "display_kind": "number",
+                "display_multiplier": null,
+                "display_unit": "tok/s",
+                "display_precision": 2
+            },
+            "throughput.avg_req_ps": {
+                "semantic_id": "perf.throughput.requests_per_second",
+                "metric_name": "Request Throughput",
+                "display_name": null,
+                "kind": "quality",
+                "direction": "higher_is_better",
+                "raw_unit": "req/s",
+                "value_range": null,
+                "display_kind": "number",
+                "display_multiplier": null,
+                "display_unit": "req/s",
+                "display_precision": 2
+            },
+            "usage.input_tokens": {
+                "semantic_id": "diagnostic.count.items",
+                "metric_name": "Input Tokens",
+                "display_name": null,
+                "kind": "diagnostic",
+                "direction": "none",
+                "raw_unit": null,
+                "value_range": null,
+                "display_kind": "number",
+                "display_multiplier": null,
+                "display_unit": null,
+                "display_precision": 0
+            },
+            "usage.output_tokens": {
+                "semantic_id": "diagnostic.count.items",
+                "metric_name": "Output Tokens",
+                "display_name": null,
+                "kind": "diagnostic",
+                "direction": "none",
+                "raw_unit": null,
+                "value_range": null,
+                "display_kind": "number",
+                "display_multiplier": null,
+                "display_unit": null,
+                "display_precision": 0
+            },
+            "usage.total_tokens": {
+                "semantic_id": "diagnostic.count.items",
+                "metric_name": "Total Tokens",
+                "display_name": null,
+                "kind": "diagnostic",
+                "direction": "none",
+                "raw_unit": null,
+                "value_range": null,
+                "display_kind": "number",
+                "display_multiplier": null,
+                "display_unit": null,
+                "display_precision": 0
+            }
+        }
+    },
+    "primary_metric_identity": {
+        "name": "accuracy",
+        "aggregation": "mean",
+        "dimensions": {}
+    },
+    "primary_metric_unavailable_reason": null,
+    "judge_summary": null,
+    "execution_summary": {
+        "requested": 30,
+        "succeeded": 30,
+        "errored": 0,
+        "incomplete": false,
+        "subsets": {
+            "default": {
+                "requested": 30,
+                "succeeded": 30,
+                "errored": 0
+            }
+        }
+    },
+    "num": 30
+}

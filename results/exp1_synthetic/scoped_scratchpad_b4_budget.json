@@ -1,0 +1,70 @@
+{
+  "task": "scoped_scratchpad",
+  "steps": 3600,
+  "num_keys": 16,
+  "grad_accum": 1,
+  "budget_weight": 0.05,
+  "budget_tail_frac": 0.28,
+  "target_retention": 0.35,
+  "val_mult": 1,
+  "lrs": [
+    0.001,
+    0.002,
+    0.0028,
+    0.003
+  ],
+  "results": {
+    "transformer_pp": {
+      "params": 164288,
+      "intermediate_size": 256,
+      "best_lr": 0.0028,
+      "official_model_class": "fla.models.transformer.modeling_transformer.TransformerForCausalLM",
+      "train_tail": {
+        "step": 3600.0,
+        "ce": 0.0002873209596145898
+      },
+      "checkpoint_path": "checkpoints/scoped_scratchpad_b4_budget/transformer_pp.pt",
+      "in_dist": {
+        "loss": 0.0001965748961083591,
+        "acc": 1.0,
+        "seq_len": 50
+      },
+      "extrapolate_4x": {
+        "loss": 5.6385908126831055,
+        "acc": 0.48828125,
+        "seq_len": 194
+      }
+    },
+    "delta_softmax": {
+      "params": 181456,
+      "intermediate_size": 256,
+      "best_lr": 0.0028,
+      "official_model_class": "delta_softmax.modeling.CausalSequenceLM",
+      "train_tail": {
+        "step": 3600.0,
+        "ce": 8.406276174355298e-05
+      },
+      "checkpoint_path": "checkpoints/scoped_scratchpad_b4_budget/delta_softmax.pt",
+      "in_dist": {
+        "loss": 8.655276178615168e-05,
+        "acc": 1.0,
+        "seq_len": 50
+      },
+      "hard_evict_in_dist": {
+        "loss": 8.651457028463483e-05,
+        "acc": 1.0,
+        "kept_block_frac": 0.2613932291666667
+      },
+      "extrapolate_4x": {
+        "loss": 0.08609426766633987,
+        "acc": 0.9921875,
+        "seq_len": 194
+      },
+      "hard_evict_4x": {
+        "loss": 0.15464802086353302,
+        "acc": 0.98828125,
+        "kept_block_frac": 0.07210286458333333
+      }
+    }
+  }
+}

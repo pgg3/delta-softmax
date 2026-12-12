@@ -1,0 +1,8 @@
+{
+  "samples_recorded": 500,
+  "mean_attn_active_kv_pct": 100.0,
+  "mean_model_active_kv_pct": 25.0,
+  "mean_stream_seen_tokens": 7542.846,
+  "num_dsoft_layers": 6,
+  "num_total_layers": 24
+}

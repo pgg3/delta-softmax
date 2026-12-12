@@ -1,0 +1,53 @@
+{
+  "model_name_or_path": "qwen35_tiny_smoke",
+  "text_config": {
+    "vocab_size": 2048,
+    "hidden_size": 256,
+    "intermediate_size": 512,
+    "num_hidden_layers": 8,
+    "full_attention_interval": 4,
+    "num_attention_heads": 4,
+    "num_key_value_heads": 2,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "max_position_embeddings": 32768,
+    "rms_norm_eps": 1e-6,
+    "tie_word_embeddings": false,
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 32,
+    "linear_value_head_dim": 32,
+    "linear_num_key_heads": 4,
+    "linear_num_value_heads": 8,
+    "rope_parameters": {
+      "rope_type": "default",
+      "rope_theta": 1000000.0,
+      "partial_rotary_factor": 0.25,
+      "mrope_section": [3, 3, 2]
+    }
+  },
+  "delta_softmax": {
+    "pool_mb": 1.0,
+    "kv_dtype": "bf16",
+    "quant_mode": "none",
+    "block_size": 16,
+    "chunk_size": 64,
+    "erase_dim": 32,
+    "init_margin": 0.27,
+    "min_margin": 0.24,
+    "adaptive_margin_quantile": 0.99,
+    "stiefel_erase_proj": true,
+    "use_key_salience": true,
+    "gamma_floor": 0.15,
+    "init_erase_scale": 4.0,
+    "init_beta_bias": -4.5,
+    "evict_eps": 0.01,
+    "sink_blocks": 1,
+    "recent_blocks": 2,
+    "clock_mode": "intra_unit_survival_rope",
+    "think_start_token_id": 1995,
+    "think_end_token_id": 1996,
+    "enable_think_auto_erase": true
+  }
+}

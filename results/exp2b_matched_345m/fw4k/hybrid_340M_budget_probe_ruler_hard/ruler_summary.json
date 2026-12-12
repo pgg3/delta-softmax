@@ -1,0 +1,69 @@
+{
+  "checkpoint": "checkpoints/345m_matched_backbone/hybrid_340M_budget_probe",
+  "ckpt_fingerprint": "069450b1fff2eb0e598cf376af452fbcb3abed45d4ba6645669f6b27ea1427b3",
+  "mode": "hard",
+  "evict_eps": 0.01,
+  "limit_samples": 500,
+  "s_niah_avg": {
+    "4096": 43.93333333333334,
+    "8192": 13.533333333333333,
+    "16384": 5.000000000000001
+  },
+  "mk_niah_1": {
+    "2048": 29.4,
+    "4096": 25.2,
+    "8192": 13.200000000000001
+  },
+  "kv_stats": {
+    "4096": {
+      "samples_recorded": 1500,
+      "mean_attn_active_kv_pct": 82.9116270281373,
+      "mean_model_active_kv_pct": 20.727906757034326,
+      "mean_stream_seen_tokens": 3659.4066666666668,
+      "num_dsoft_layers": 6,
+      "num_total_layers": 24
+    },
+    "8192": {
+      "samples_recorded": 1500,
+      "mean_attn_active_kv_pct": 80.55013026125451,
+      "mean_model_active_kv_pct": 20.137532565313627,
+      "mean_stream_seen_tokens": 8007.390666666666,
+      "num_dsoft_layers": 6,
+      "num_total_layers": 24
+    },
+    "16384": {
+      "samples_recorded": 1500,
+      "mean_attn_active_kv_pct": 79.64154415949444,
+      "mean_model_active_kv_pct": 19.91038603987361,
+      "mean_stream_seen_tokens": 16024.35,
+      "num_dsoft_layers": 6,
+      "num_total_layers": 24
+    }
+  },
+  "mk_kv_stats": {
+    "2048": {
+      "samples_recorded": 500,
+      "mean_attn_active_kv_pct": 85.85802543074871,
+      "mean_model_active_kv_pct": 21.464506357687178,
+      "mean_stream_seen_tokens": 1640.938,
+      "num_dsoft_layers": 6,
+      "num_total_layers": 24
+    },
+    "4096": {
+      "samples_recorded": 500,
+      "mean_attn_active_kv_pct": 76.87847929805092,
+      "mean_model_active_kv_pct": 19.21961982451273,
+      "mean_stream_seen_tokens": 3561.908,
+      "num_dsoft_layers": 6,
+      "num_total_layers": 24
+    },
+    "8192": {
+      "samples_recorded": 500,
+      "mean_attn_active_kv_pct": 74.42883339184826,
+      "mean_model_active_kv_pct": 18.607208347962064,
+      "mean_stream_seen_tokens": 7542.846,
+      "num_dsoft_layers": 6,
+      "num_total_layers": 24
+    }
+  }
+}

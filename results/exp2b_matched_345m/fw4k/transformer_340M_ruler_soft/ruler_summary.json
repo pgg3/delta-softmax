@@ -1,0 +1,19 @@
+{
+  "checkpoint": "checkpoints/345m_matched_backbone/transformer_340M",
+  "ckpt_fingerprint": "ba5a123bf145570995b656f18ba4f08aa7a1193f4e58ff32105a592d247ae3d8",
+  "mode": "soft",
+  "evict_eps": null,
+  "limit_samples": 500,
+  "s_niah_avg": {
+    "4096": 53.13333333333333,
+    "8192": 0.3333333333333333,
+    "16384": 0.0
+  },
+  "mk_niah_1": {
+    "2048": 36.0,
+    "4096": 27.6,
+    "8192": 2.0
+  },
+  "kv_stats": {},
+  "mk_kv_stats": {}
+}

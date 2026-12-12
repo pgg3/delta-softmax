@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "delta-softmax"
+version = "0.1.0"
+description = "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5.0",
+    "safetensors>=0.4.3",
+    "transformers>=5.0.0",
+    "huggingface-hub>=0.24.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "matplotlib>=3.8.0"]
+
+[tool.setuptools.packages.find]
+include = ["delta_softmax*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+

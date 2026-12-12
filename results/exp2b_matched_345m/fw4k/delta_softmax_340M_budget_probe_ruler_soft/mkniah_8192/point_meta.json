@@ -1,0 +1,9 @@
+{
+  "ckpt_fingerprint": "741ad4d8c9571f112749720d0f36ecf4d96ad57a121e44a180019cf9d35d33bb",
+  "mode": "soft",
+  "evict_eps": null,
+  "use_survival_rope": false,
+  "seq_len": 8192,
+  "tasks": "niah_multikey_1",
+  "limit": 500
+}

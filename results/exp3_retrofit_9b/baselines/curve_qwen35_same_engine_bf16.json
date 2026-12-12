@@ -1,0 +1,145 @@
+{
+  "model": "Qwen/Qwen3.5-9B (Same-Engine Full KV)",
+  "static_shape": false,
+  "unlimited_pool": true,
+  "pool_mb": 0.0,
+  "kv_dtype": "bf16",
+  "quant_mode": "none",
+  "steady_slope_bytes_per_tok": 32768.0,
+  "points": [
+    {
+      "tokens": 4096,
+      "allocated_cache_bytes": 185729024,
+      "allocated_cache_mb": 177.125,
+      "active_pool_mb": 128.0,
+      "active_cache_bytes": 185729024,
+      "active_cache_mb": 177.125,
+      "cuda_allocated_mb": 17530.28,
+      "cuda_reserved_mb": 24236.0,
+      "decode_ms_per_tok": 29.203,
+      "decode_tok_per_s": 34.24
+    },
+    {
+      "tokens": 16384,
+      "allocated_cache_bytes": 588382208,
+      "allocated_cache_mb": 561.125,
+      "active_pool_mb": 512.0,
+      "active_cache_bytes": 588382208,
+      "active_cache_mb": 561.125,
+      "cuda_allocated_mb": 18058.56,
+      "cuda_reserved_mb": 32492.0,
+      "decode_ms_per_tok": 28.804,
+      "decode_tok_per_s": 34.72
+    },
+    {
+      "tokens": 32768,
+      "allocated_cache_bytes": 1125253120,
+      "allocated_cache_mb": 1073.125,
+      "active_pool_mb": 1024.0,
+      "active_cache_bytes": 1125253120,
+      "active_cache_mb": 1073.125,
+      "cuda_allocated_mb": 18586.85,
+      "cuda_reserved_mb": 34796.0,
+      "decode_ms_per_tok": 28.964,
+      "decode_tok_per_s": 34.53
+    },
+    {
+      "tokens": 65536,
+      "allocated_cache_bytes": 2198994944,
+      "allocated_cache_mb": 2097.125,
+      "active_pool_mb": 2048.0,
+      "active_cache_bytes": 2198994944,
+      "active_cache_mb": 2097.125,
+      "cuda_allocated_mb": 19647.41,
+      "cuda_reserved_mb": 42478.0,
+      "decode_ms_per_tok": 28.921,
+      "decode_tok_per_s": 34.58
+    },
+    {
+      "tokens": 131072,
+      "allocated_cache_bytes": 4346478592,
+      "allocated_cache_mb": 4145.125,
+      "active_pool_mb": 4096.0,
+      "active_cache_bytes": 4346478592,
+      "active_cache_mb": 4145.125,
+      "cuda_allocated_mb": 21762.28,
+      "cuda_reserved_mb": 70132.0,
+      "decode_ms_per_tok": 29.012,
+      "decode_tok_per_s": 34.47
+    },
+    {
+      "tokens": 196608,
+      "allocated_cache_bytes": 6493962240,
+      "allocated_cache_mb": 6193.125,
+      "active_pool_mb": 6144.0,
+      "active_cache_bytes": 6493962240,
+      "active_cache_mb": 6193.125,
+      "cuda_allocated_mb": 23874.41,
+      "cuda_reserved_mb": 57806.0,
+      "decode_ms_per_tok": 28.975,
+      "decode_tok_per_s": 34.51
+    },
+    {
+      "tokens": 262144,
+      "allocated_cache_bytes": 8641445888,
+      "allocated_cache_mb": 8241.125,
+      "active_pool_mb": 8192.0,
+      "active_cache_bytes": 8641445888,
+      "active_cache_mb": 8241.125,
+      "cuda_allocated_mb": 25986.78,
+      "cuda_reserved_mb": 67356.0,
+      "decode_ms_per_tok": 29.026,
+      "decode_tok_per_s": 34.45
+    }
+  ],
+  "trace_points": [
+    [
+      0,
+      0.0,
+      0,
+      0
+    ],
+    [
+      4096,
+      128.0,
+      0,
+      0
+    ],
+    [
+      16384,
+      512.0,
+      0,
+      0
+    ],
+    [
+      32768,
+      1024.0,
+      0,
+      0
+    ],
+    [
+      65536,
+      2048.0,
+      0,
+      0
+    ],
+    [
+      131072,
+      4096.0,
+      0,
+      0
+    ],
+    [
+      196608,
+      6144.0,
+      0,
+      0
+    ],
+    [
+      262144,
+      8192.0,
+      0,
+      0
+    ]
+  ]
+}

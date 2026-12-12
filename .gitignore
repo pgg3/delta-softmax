@@ -1,0 +1,37 @@
+# Secrets, local checkpoints, and data caches
+local-only/
+checkpoints/
+data/
+runs/
+*.env
+.env.*
+*.pem
+*.key
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.gguf
+*.dmem
+
+# Python & build artifacts
+scripts/figures/out/
+__pycache__/
+*.py[cod]
+*.so
+*.pyd
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+uv.lock
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,68 @@
+{
+  "hardware": "1x NVIDIA A800-SXM4-80GB (all 4 physical GPUs idle < 250 MiB, world_size=1, bsz=8, seq_len=4096)",
+  "hardware_short": "NVIDIA A800-80GB",
+  "evict_eps": 0.01,
+  "use_survival_rope": true,
+  "rows": [
+    {
+      "method": "transformer_125M",
+      "label": "Transformer++ (FlashAttention-2)",
+      "cols": [
+        "19.80",
+        "100.0\\%",
+        "\\textbf{16.0}",
+        "\\textbf{173.0}"
+      ]
+    },
+    {
+      "method": "gated_deltanet_125M",
+      "label": "Gated DeltaNet",
+      "cols": [
+        "18.57",
+        "Linear",
+        "16.9",
+        "144.7"
+      ]
+    },
+    {
+      "method": "delta_softmax_125M_b1",
+      "label": "\\textbf{Delta-Softmax (Ours, {\\boldmath$B{=}1$})}",
+      "midrule_before": true,
+      "ours": true,
+      "attn_active_kv_pct": 72.76,
+      "model_active_kv_pct": 72.8,
+      "cols": [
+        "19.77/19.77",
+        "72.8\\%",
+        "44.0",
+        "51.8"
+      ]
+    },
+    {
+      "method": "delta_softmax_125M",
+      "label": "\\textbf{Delta-Softmax (Ours, {\\boldmath$B{=}16$})}",
+      "ours": true,
+      "attn_active_kv_pct": 46.69,
+      "model_active_kv_pct": 46.7,
+      "cols": [
+        "20.14/20.14",
+        "46.7\\%",
+        "17.3",
+        "80.9"
+      ]
+    },
+    {
+      "method": "hybrid_125M",
+      "label": "\\textbf{Delta-Softmax-H (Ours, 3:1, {\\boldmath$B{=}16$})}",
+      "ours": true,
+      "attn_active_kv_pct": 42.01,
+      "model_active_kv_pct": 10.5,
+      "cols": [
+        "\\textbf{18.51/18.51}",
+        "\\textbf{10.5\\%}",
+        "17.0",
+        "123.4"
+      ]
+    }
+  ]
+}

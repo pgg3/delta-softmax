@@ -1,0 +1,7 @@
+{
+  "ckpt_fingerprint": "069450b1fff2eb0e598cf376af452fbcb3abed45d4ba6645669f6b27ea1427b3",
+  "mode": "soft",
+  "max_length": 4096,
+  "evict_eps": "none",
+  "tasks": "wikitext,lambada_openai,piqa,hellaswag,winogrande,arc_easy,arc_challenge,social_iqa,boolq"
+}

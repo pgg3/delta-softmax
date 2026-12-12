@@ -1,0 +1,19 @@
+{
+  "model": "qwen35_orig",
+  "target": "qwen35_orig",
+  "static_shape": false,
+  "samples_recorded": 30,
+  "mean_prompt_tokens": 137.7,
+  "mean_completion_tokens": 39284.1,
+  "max_completion_tokens": 65536,
+  "mean_reasoning_tokens": 38290.8,
+  "think_closed_rate_pct": 76.67,
+  "truncation_rate_pct": 23.33,
+  "mean_stream_seen_tokens": 39421.8,
+  "max_stream_seen_tokens": 66212,
+  "mean_prefill_dynamic_cache_mb": 53.803,
+  "mean_peak_dynamic_cache_mb": 1281.43,
+  "mean_dynamic_cache_mb": 1281.43,
+  "max_dynamic_cache_mb": 2118.625,
+  "mean_growth_during_gen_mb": 1227.627
+}
