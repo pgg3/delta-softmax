@@ -1671,7 +1671,8 @@ class _FusedChunkPageLogMass(torch.autograd.Function):
         else:
             init_f = w_f.new_empty((bsz, h_kv, 1))
 
-        sim_c = torch.matmul(w_f, u_f.transpose(-1, -2)).contiguous()
+        with torch.amp.autocast(device_type=w_f.device.type, enabled=False):
+            sim_c = torch.matmul(w_f, u_f.transpose(-1, -2)).contiguous()
         pages = torch.empty((bsz, h_kv, p_tot, clen), device=w_f.device, dtype=torch.float32)
         end_lm = torch.empty((bsz, h_kv, p_tot), device=w_f.device, dtype=torch.float32)
         block_t = 512 if clen >= 512 else 256
@@ -1718,7 +1719,8 @@ class _FusedChunkPageLogMass(torch.autograd.Function):
         clen = u_f.size(2)
         n_alive = ctx.n_alive
 
-        sim_c = torch.matmul(w_f, u_f.transpose(-1, -2)).contiguous()
+        with torch.amp.autocast(device_type=w_f.device.type, enabled=False):
+            sim_c = torch.matmul(w_f, u_f.transpose(-1, -2)).contiguous()
         has_dp = d_pages is not None
         has_de = d_end is not None
         dp_c = d_pages.float().contiguous() if has_dp else sim_c
@@ -1763,8 +1765,9 @@ class _FusedChunkPageLogMass(torch.autograd.Function):
             num_warps=4,
         )
         del sim_c
-        d_w = torch.matmul(d_sim, u_f).to(dtype=ctx.w_dtype) if ctx.needs_input_grad[0] else None
-        d_u = torch.matmul(d_sim.transpose(-1, -2), w_f).to(dtype=ctx.u_dtype) if ctx.needs_input_grad[1] else None
+        with torch.amp.autocast(device_type=w_f.device.type, enabled=False):
+            d_w = torch.matmul(d_sim, u_f).to(dtype=ctx.w_dtype) if ctx.needs_input_grad[0] else None
+            d_u = torch.matmul(d_sim.transpose(-1, -2), w_f).to(dtype=ctx.u_dtype) if ctx.needs_input_grad[1] else None
         del d_sim
         if ctx.needs_input_grad[5]:
             d_alive_out = (

@@ -246,20 +246,23 @@ class SphericalCapEraseKernel(nn.Module):
             empty_end = u.new_zeros((bsz, h_kv, 0), dtype=torch.float32)
             return empty_pm, empty_end
 
-        used = n_pages * blk
-        w_pages = F.normalize(w_tok[:, :, :used, :].view(bsz, h_kv, n_pages, blk, d_e).sum(dim=3), p=2.0, dim=-1, eps=1e-6)
-        g_pages = gamma[:, :, :used].view(bsz, h_kv, n_pages, blk).mean(dim=3)
+        with torch.amp.autocast(device_type=u.device.type, enabled=False):
+            used = n_pages * blk
+            w_pages = F.normalize(
+                w_tok.float()[:, :, :used, :].view(bsz, h_kv, n_pages, blk, d_e).sum(dim=3), p=2.0, dim=-1, eps=1e-6
+            )
+            g_pages = gamma.float()[:, :, :used].view(bsz, h_kv, n_pages, blk).mean(dim=3)
 
-        sim = torch.matmul(w_pages, u.transpose(-1, -2))  # [B, H_kv, P, T]
-        kap = self.kappa().view(1, h_kv, 1, 1)
-        hinge = (F.relu(sim - kap) / (1.0 - kap).clamp_min(1e-4)).square()
+            sim = torch.matmul(w_pages, u.float().transpose(-1, -2))  # [B, H_kv, P, T]
+            kap = self.kappa().float().view(1, h_kv, 1, 1)
+            hinge = (F.relu(sim - kap) / (1.0 - kap).clamp_min(1e-4)).square()
 
-        p_idx = torch.arange(n_pages, device=u.device).view(1, 1, n_pages, 1)
-        t_idx = torch.arange(seq_len, device=u.device).view(1, 1, 1, seq_len)
-        after_close = t_idx > ((p_idx + 1) * blk - 1)
+            p_idx = torch.arange(n_pages, device=u.device).view(1, 1, n_pages, 1)
+            t_idx = torch.arange(seq_len, device=u.device).view(1, 1, 1, seq_len)
+            after_close = t_idx > ((p_idx + 1) * blk - 1)
 
-        step_damage = torch.where(after_close, g_pages.unsqueeze(-1) * beta.unsqueeze(2) * hinge, 0.0)
-        page_log_mass = -torch.cumsum(step_damage, dim=-1)
+            step_damage = torch.where(after_close, g_pages.unsqueeze(-1) * beta.float().unsqueeze(2) * hinge, 0.0)
+            page_log_mass = -torch.cumsum(step_damage, dim=-1)
         return page_log_mass, page_log_mass[..., -1]
 
 
@@ -427,10 +430,11 @@ class DeltaSoftmaxAttention(nn.Module):
 
         # 1. Apply key-selective erasure damage from current u_t onto all surviving closed pages
         if page_k.size(2) > 0:
-            sim = torch.matmul(page_w, u.transpose(-1, -2)).squeeze(-1)  # [B, H_kv, P]
-            kap = self.kernel.kappa().view(1, self.num_kv_heads, 1)
-            hinge = (F.relu(sim - kap) / (1.0 - kap).clamp_min(1e-4)).square()
-            page_lm = page_lm - page_g * beta * hinge
+            with torch.amp.autocast(device_type=u.device.type, enabled=False):
+                sim = torch.matmul(page_w.float(), u.float().transpose(-1, -2)).squeeze(-1)  # [B, H_kv, P]
+                kap = self.kernel.kappa().float().view(1, self.num_kv_heads, 1)
+                hinge = (F.relu(sim - kap) / (1.0 - kap).clamp_min(1e-4)).square()
+                page_lm = page_lm.float() - page_g.float() * beta.float() * hinge
 
             # Physical eviction: drop pages where all heads fell below evict_eps
             keep_mask = (page_lm.amax(dim=(0, 1)) >= self.kernel.log_evict_eps)
