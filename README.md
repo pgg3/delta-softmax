@@ -12,11 +12,11 @@
   <img src="assets/fig1_overview.png" width="96%" alt="Delta-Softmax Overview and 8x Super-Rank Overwriting">
 </p>
 
-**Delta-Softmax Attention** makes full attention key-selectively erasable, decoupling active KV memory from sequence length without losing exact recall:
+**Delta-Softmax Attention** makes full attention key-selectively erasable, decoupling active KV memory from sequence length while preserving recall beyond head rank:
 
 - **Key-Selective Erasure**: Thresholded cosine kernel (κ > 0) gives exponential interference-free erasure with exact zero decay on persistent facts.
 - **Constant-Memory Scaling**: Page-aligned erasure (B = 16) and Survival-Time RoPE turn soft training decay into 0.0 B/tok physical page removal.
-- **Zero-LoRA & RLSE**: Adapts frozen Qwen3.5-9B with 0.38% parameters (130 MB), beating full KV on LongBench v2 (54.87% vs. 53.28%) at 12.0× smaller 262K state.
+- **Zero-LoRA & RLSE**: Adapts frozen Qwen3.5-9B with 0.38% parameters (130 MB) across any fixed pool: beats full KV on LongBench v2 in a 2,048 MB pool (54.87% vs. 53.28%; 2,097 MB / 3.9× smaller 262K state) and shrinks 262K state 12.0× (8,241 → 689 MB) in a 640 MB pool (46.92% vs. 38.77% StreamingLLM).
 
 ---
 
@@ -33,8 +33,8 @@
 | Qwen3.5&#8209;9B&nbsp;(Full&nbsp;Memory) | Unbounded | 53.28% | 2,918/5,024 | 77.60% | 8,241&nbsp;MB |
 | Qwen3.5&#8209;9B&nbsp;(StreamingLLM) | 640&nbsp;MB | 38.77% | 638/640 | — | — |
 | **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | Unlimited | **55.47%** | 3,003/5,183 | **80.13%** | 5,292&nbsp;MB&nbsp;(−43.8%) |
-| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | 2048&nbsp;MB | 54.87% | 1,745/2,048 | 78.86% | 2,097&nbsp;MB&nbsp;(0.0&nbsp;B/tok) |
-| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | 640&nbsp;MB | 46.92% | 638/640 | — | **689&nbsp;MB**&nbsp;(0.0&nbsp;B/tok) |
+| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | 2048&nbsp;MB | 54.87% | 1,745/2,048 | 78.86% | 2,097&nbsp;MB&nbsp;(3.9×,&nbsp;0.0&nbsp;B/tok) |
+| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | 640&nbsp;MB | 46.92% | 638/640 | — | **689&nbsp;MB**&nbsp;(12.0×,&nbsp;0.0&nbsp;B/tok) |
 
 > BF16 evaluation via EvalScope 1.15.1 (5-task reasoning/instruction suite and LongBench v2 503 Qs with 32K Thinking CoT). On 128K NVIDIA RULER (`lm-eval` 0.4.13), 640 MB reaches 68.49% vs. 27.90% for StreamingLLM.
 
