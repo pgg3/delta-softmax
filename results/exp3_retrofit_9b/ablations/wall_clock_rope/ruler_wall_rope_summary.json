@@ -1,0 +1,112 @@
+{
+  "limit_per_task": 100,
+  "num_tasks": 13,
+  "models": {
+    "ckv9b_2048mb_wall_rope": {
+      "32768": 94.22,
+      "65536": 92.73,
+      "131072": 77.77
+    },
+    "ckv9b_640mb_wall_rope": {
+      "32768": 81.1,
+      "65536": 72.5,
+      "131072": 67.35
+    }
+  },
+  "per_task": {
+    "ckv9b_2048mb_wall_rope": {
+      "32768": {
+        "niah_multikey_1": 99.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 98.0,
+        "niah_multiquery": 100.0,
+        "niah_multivalue": 100.0,
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 100.0,
+        "ruler_cwe": 78.1,
+        "ruler_fwe": 97.33,
+        "ruler_qa_hotpot": 66.0,
+        "ruler_qa_squad": 86.42,
+        "ruler_vt": 100.0
+      },
+      "65536": {
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 99.0,
+        "niah_multikey_3": 84.0,
+        "niah_multiquery": 100.0,
+        "niah_multivalue": 100.0,
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 100.0,
+        "ruler_cwe": 77.9,
+        "ruler_fwe": 98.33,
+        "ruler_qa_hotpot": 63.0,
+        "ruler_qa_squad": 83.42,
+        "ruler_vt": 99.8
+      },
+      "131072": {
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 33.0,
+        "niah_multikey_3": 7.0,
+        "niah_multiquery": 99.75,
+        "niah_multivalue": 99.75,
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 99.0,
+        "ruler_cwe": 79.4,
+        "ruler_fwe": 97.33,
+        "ruler_qa_hotpot": 46.0,
+        "ruler_qa_squad": 49.75,
+        "ruler_vt": 100.0
+      }
+    },
+    "ckv9b_640mb_wall_rope": {
+      "32768": {
+        "niah_multikey_1": 99.0,
+        "niah_multikey_2": 53.0,
+        "niah_multikey_3": 14.0,
+        "niah_multiquery": 99.75,
+        "niah_multivalue": 99.75,
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 95.0,
+        "ruler_cwe": 79.1,
+        "ruler_fwe": 97.33,
+        "ruler_qa_hotpot": 57.0,
+        "ruler_qa_squad": 60.42,
+        "ruler_vt": 100.0
+      },
+      "65536": {
+        "niah_multikey_1": 95.0,
+        "niah_multikey_2": 19.0,
+        "niah_multikey_3": 4.0,
+        "niah_multiquery": 97.25,
+        "niah_multivalue": 97.25,
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 91.0,
+        "ruler_cwe": 83.0,
+        "ruler_fwe": 95.67,
+        "ruler_qa_hotpot": 37.0,
+        "ruler_qa_squad": 23.75,
+        "ruler_vt": 99.6
+      },
+      "131072": {
+        "niah_multikey_1": 88.0,
+        "niah_multikey_2": 5.0,
+        "niah_multikey_3": 0.0,
+        "niah_multiquery": 92.0,
+        "niah_multivalue": 94.75,
+        "niah_single_1": 100.0,
+        "niah_single_2": 96.0,
+        "niah_single_3": 80.0,
+        "ruler_cwe": 73.0,
+        "ruler_fwe": 98.0,
+        "ruler_qa_hotpot": 33.0,
+        "ruler_qa_squad": 15.75,
+        "ruler_vt": 100.0
+      }
+    }
+  }
+}
