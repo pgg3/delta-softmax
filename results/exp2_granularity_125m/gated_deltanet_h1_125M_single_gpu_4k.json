@@ -1,0 +1,22 @@
+{
+  "model": "gated_deltanet_h1_125M",
+  "hardware": "NVIDIA A800-SXM4-80GB",
+  "bsz": 8,
+  "seq_len": 4096,
+  "stats": {
+    "logged_steps": 13,
+    "steady_steps": 9,
+    "true_steady_steps": 9,
+    "last_step": 48,
+    "skipped_steps": 0,
+    "tail_loss": 7.66981,
+    "mean_tps_per_rank": 146767.66666666666,
+    "ktps_per_rank": 146.76766666666666,
+    "peak_memory_gib": 15.66,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "compile": true,
+    "oom_or_nan": false,
+    "completed_expected_steps": true
+  }
+}

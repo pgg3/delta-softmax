@@ -1,0 +1,226 @@
+{
+  "task": "scoped_scratchpad",
+  "steps": 3600,
+  "num_keys": 16,
+  "grad_accum": 1,
+  "budget_weight": 0.05,
+  "budget_tail_frac": 0.28,
+  "target_retention": 0.35,
+  "val_mult": 1,
+  "lrs": [
+    0.0005,
+    0.001,
+    0.002
+  ],
+  "results": {
+    "transformer_pp": {
+      "params": 492288,
+      "intermediate_size": 384,
+      "best_lr": 0.001,
+      "selected_attempt": 0,
+      "selected_seed": 43,
+      "snapped": true,
+      "official_model_class": "fla.models.transformer.modeling_transformer.TransformerForCausalLM",
+      "train_tail": {
+        "step": 3600.0,
+        "ce": 0.00019883635104633868
+      },
+      "lr_sweep": [
+        {
+          "lr": 0.0005,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 0.00021976404241286218,
+          "val_1x_score": 0.00021976404241286218
+        },
+        {
+          "lr": 0.001,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 9.800381667446345e-05,
+          "val_1x_score": 9.800381667446345e-05
+        },
+        {
+          "lr": 0.002,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 0.9765625,
+          "val_1x_loss": 0.05493425577878952,
+          "val_1x_score": 0.05493425577878952
+        }
+      ],
+      "in_dist": {
+        "loss": 0.0001539857912575826,
+        "acc": 1.0,
+        "seq_len": 50
+      },
+      "extrapolate_4x": {
+        "loss": 1.4317139387130737,
+        "acc": 0.72265625,
+        "seq_len": 194
+      }
+    },
+    "delta_softmax_k0": {
+      "params": 560408,
+      "intermediate_size": 384,
+      "best_lr": 0.0005,
+      "selected_attempt": 0,
+      "selected_seed": 43,
+      "snapped": true,
+      "official_model_class": "delta_softmax.modeling.CausalSequenceLM",
+      "train_tail": {
+        "step": 3600.0,
+        "ce": 0.000295446312520653
+      },
+      "lr_sweep": [
+        {
+          "lr": 0.0005,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 0.0002856501960195601,
+          "val_1x_score": 0.00039632727935289545,
+          "val_1x_kept_block_frac": 0.3522135416666667
+        },
+        {
+          "lr": 0.001,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 0.0003061740135308355,
+          "val_1x_score": 0.010605653180197506,
+          "val_1x_kept_block_frac": 0.5559895833333334
+        },
+        {
+          "lr": 0.002,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 4.568288568407297e-05,
+          "val_1x_score": 0.017360136010684073,
+          "val_1x_kept_block_frac": 0.6962890625
+        }
+      ],
+      "final_margins": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "in_dist": {
+        "loss": 0.0002872463082894683,
+        "acc": 1.0,
+        "seq_len": 50
+      },
+      "hard_evict_in_dist": {
+        "loss": 0.00028726249001920223,
+        "acc": 1.0,
+        "kept_block_frac": 0.3486328125,
+        "aborted_kept_block_frac": 0.28292682926829266,
+        "committed_kept_block_frac": 0.3925081433224756
+      },
+      "extrapolate_4x": {
+        "loss": 0.001093047671020031,
+        "acc": 1.0,
+        "seq_len": 194
+      },
+      "hard_evict_4x": {
+        "loss": 0.001136487233452499,
+        "acc": 1.0,
+        "kept_block_frac": 0.0870361328125,
+        "aborted_kept_block_frac": 0.0510188903763201,
+        "committed_kept_block_frac": 0.13036837376460017
+      }
+    },
+    "delta_softmax": {
+      "params": 560416,
+      "intermediate_size": 384,
+      "best_lr": 0.0005,
+      "selected_attempt": 0,
+      "selected_seed": 43,
+      "snapped": true,
+      "official_model_class": "delta_softmax.modeling.CausalSequenceLM",
+      "train_tail": {
+        "step": 3600.0,
+        "ce": 0.0003209200513083488
+      },
+      "lr_sweep": [
+        {
+          "lr": 0.0005,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 0.00026708096265792847,
+          "val_1x_score": 0.019062653879324598,
+          "val_1x_kept_block_frac": 0.7259114583333334
+        },
+        {
+          "lr": 0.001,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 6.904084875714034e-05,
+          "val_1x_score": 0.03256904084875714,
+          "val_1x_kept_block_frac": 1.0
+        },
+        {
+          "lr": 0.002,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 5.7630924857221544e-05,
+          "val_1x_score": 0.02935125071652389,
+          "val_1x_kept_block_frac": 0.9358723958333334
+        }
+      ],
+      "final_margins": [
+        [
+          0.32326391339302063,
+          0.35024625062942505,
+          0.32953330874443054,
+          0.33787795901298523
+        ],
+        [
+          0.3238305151462555,
+          0.34070321917533875,
+          0.325549453496933,
+          0.3411143124103546
+        ]
+      ],
+      "in_dist": {
+        "loss": 0.0002753122535068542,
+        "acc": 1.0,
+        "seq_len": 50
+      },
+      "hard_evict_in_dist": {
+        "loss": 0.0002748254919424653,
+        "acc": 1.0,
+        "kept_block_frac": 0.7247721354166666,
+        "aborted_kept_block_frac": 0.5601626016260163,
+        "committed_kept_block_frac": 0.8346905537459284
+      },
+      "extrapolate_4x": {
+        "loss": 0.072199247777462,
+        "acc": 0.984375,
+        "seq_len": 194
+      },
+      "hard_evict_4x": {
+        "loss": 0.07208280265331268,
+        "acc": 0.984375,
+        "kept_block_frac": 0.6101481119791666,
+        "aborted_kept_block_frac": 0.5109326193663543,
+        "committed_kept_block_frac": 0.7300089847259659
+      }
+    }
+  }
+}

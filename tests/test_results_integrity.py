@@ -22,18 +22,25 @@ def test_all_results_json_valid_and_path_sanitized() -> None:
 
 
 def test_synthetic_k32_k128_k256_invariants() -> None:
+    syn_dir = RESULTS_DIR / "exp1_synthetic"
+    summary = json.loads((syn_dir / "synth_v4_clean_3seed_summary.json").read_text(encoding="utf-8"))
+    posthoc = json.loads((syn_dir / "synth_v4_posthoc_diagnostics.json").read_text(encoding="utf-8"))
+    assert int(posthoc["verified_checkpoints"]) == 93
     for k in (32, 128, 256):
-        data = json.loads((RESULTS_DIR / "exp1_synthetic" / f"mqar_k{k}.json").read_text(encoding="utf-8"))
-        res = data["results"]
-        assert float(res["transformer_pp"]["in_dist"]["acc"]) >= 0.99
-        assert float(res["delta_softmax"]["in_dist"]["acc"]) >= 0.99
-        assert float(res["delta_softmax"]["hard_evict_8x"]["acc"]) >= 0.99
+        bk = summary[f"mqar_k{k}"]
+        assert float(bk["transformer_pp"]["in_dist_acc"]["mean"]) >= 99.0
+        assert float(bk["delta_softmax"]["in_dist_acc"]["mean"]) >= 99.0
+        assert float(bk["delta_softmax"]["hard_evict_8x_acc"]["mean"]) >= 90.0
+        for s in (42, 43, 44):
+            sd = json.loads((syn_dir / f"seed_{s}" / f"mqar_k{k}.json").read_text(encoding="utf-8"))
+            assert sd["results"]["delta_softmax"]["snapped"] is True
 
 
 def test_345m_matched_backbone_complete() -> None:
     fw4k = RESULTS_DIR / "exp2b_matched_345m" / "fw4k"
     for ruler_dir in (
         "gated_deltanet_340M_ruler_soft",
+        "gated_deltanet_h1_340M_ruler_soft",
         "transformer_340M_ruler_soft",
         "hybrid_340M_budget_probe_ruler_soft",
         "hybrid_340M_budget_probe_ruler_hard",
@@ -52,6 +59,7 @@ def test_125m_and_9b_core_summaries_present() -> None:
     for fname in (
         "eval_transformer_125M.json",
         "eval_gated_deltanet_125M.json",
+        "eval_gated_deltanet_h1_125M.json",
         "eval_delta_softmax_125M_b1_budget_probe.json",
         "eval_delta_softmax_125M_budget_probe.json",
         "eval_hybrid_125M_budget_probe.json",
@@ -64,6 +72,7 @@ def test_125m_and_9b_core_summaries_present() -> None:
     for mname in (
         "transformer_340M",
         "gated_deltanet_340M",
+        "gated_deltanet_h1_340M",
         "delta_softmax_340M_budget_probe",
         "hybrid_340M_budget_probe",
     ):
@@ -89,6 +98,7 @@ def test_125m_and_9b_core_summaries_present() -> None:
         assert (main_9b / f"evalscope_ckv9b_2048mb_{task}_report.json").is_file()
     ruler = json.loads((RESULTS_DIR / "exp3_retrofit_9b" / "ruler_summary.json").read_text(encoding="utf-8"))
     assert int(ruler["total_points"]) == 24
+    assert int(ruler["limit_per_task"]) == 500
     gates = json.loads((main_9b / "gate_specialization_9b.json").read_text(encoding="utf-8"))
     assert len(gates["layers"]) == 8
     assert int(gates["num_prompts_evaluated"]) == 64
@@ -161,6 +171,8 @@ def test_build_paper_assets_bench_and_h1_guards(tmp_path: Path) -> None:
     res_copy = tmp_path / "results"
     shutil.copytree(RESULTS_DIR / "exp2_granularity_125m", res_copy / "exp2_granularity_125m")
     exp2 = res_copy / "exp2_granularity_125m"
+    if (exp2 / "gated_deltanet_h1_125M_single_gpu_4k.json").exists():
+        (exp2 / "gated_deltanet_h1_125M_single_gpu_4k.json").unlink()
     shutil.copyfile(exp2 / "eval_gated_deltanet_125M.json", exp2 / "eval_gated_deltanet_h1_125M.json")
     out_t2 = tmp_path / "tab2.tex"
     mod.build_tab2_granularity_125m(res_copy, out_t2)

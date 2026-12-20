@@ -1,0 +1,226 @@
+{
+  "task": "scoped_scratchpad",
+  "steps": 3600,
+  "num_keys": 16,
+  "grad_accum": 1,
+  "budget_weight": 0.05,
+  "budget_tail_frac": 0.28,
+  "target_retention": 0.35,
+  "val_mult": 1,
+  "lrs": [
+    0.0005,
+    0.001,
+    0.002
+  ],
+  "results": {
+    "transformer_pp": {
+      "params": 492288,
+      "intermediate_size": 384,
+      "best_lr": 0.001,
+      "selected_attempt": 0,
+      "selected_seed": 42,
+      "snapped": true,
+      "official_model_class": "fla.models.transformer.modeling_transformer.TransformerForCausalLM",
+      "train_tail": {
+        "step": 3600.0,
+        "ce": 0.00018520548474043608
+      },
+      "lr_sweep": [
+        {
+          "lr": 0.0005,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 0.0004183903511147946,
+          "val_1x_score": 0.0004183903511147946
+        },
+        {
+          "lr": 0.001,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 0.00013524550013244152,
+          "val_1x_score": 0.00013524550013244152
+        },
+        {
+          "lr": 0.002,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 0.006316390819847584,
+          "val_1x_score": 0.006316390819847584
+        }
+      ],
+      "in_dist": {
+        "loss": 0.00012826980673708022,
+        "acc": 1.0,
+        "seq_len": 50
+      },
+      "extrapolate_4x": {
+        "loss": 1.4445475339889526,
+        "acc": 0.6875,
+        "seq_len": 194
+      }
+    },
+    "delta_softmax_k0": {
+      "params": 560408,
+      "intermediate_size": 384,
+      "best_lr": 0.0005,
+      "selected_attempt": 0,
+      "selected_seed": 42,
+      "snapped": true,
+      "official_model_class": "delta_softmax.modeling.CausalSequenceLM",
+      "train_tail": {
+        "step": 3600.0,
+        "ce": 0.00027794516063295305
+      },
+      "lr_sweep": [
+        {
+          "lr": 0.0005,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 0.00027525582117959857,
+          "val_1x_score": 0.0095818964461796,
+          "val_1x_kept_block_frac": 0.5361328125
+        },
+        {
+          "lr": 0.001,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 0.00013899525220040232,
+          "val_1x_score": 0.011301104627200404,
+          "val_1x_kept_block_frac": 0.5732421875
+        },
+        {
+          "lr": 0.002,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 8.091641939245164e-05,
+          "val_1x_score": 0.020471541419392454,
+          "val_1x_kept_block_frac": 0.7578125
+        }
+      ],
+      "final_margins": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "in_dist": {
+        "loss": 0.00027637486346066,
+        "acc": 1.0,
+        "seq_len": 50
+      },
+      "hard_evict_in_dist": {
+        "loss": 0.0002764224191196263,
+        "acc": 1.0,
+        "kept_block_frac": 0.5247395833333334,
+        "aborted_kept_block_frac": 0.5741646291768541,
+        "committed_kept_block_frac": 0.491869918699187
+      },
+      "extrapolate_4x": {
+        "loss": 0.0005110772326588631,
+        "acc": 1.0,
+        "seq_len": 194
+      },
+      "hard_evict_4x": {
+        "loss": 0.0005097424145787954,
+        "acc": 1.0,
+        "kept_block_frac": 0.18888346354166666,
+        "aborted_kept_block_frac": 0.14712865410298265,
+        "committed_kept_block_frac": 0.2397729320598306
+      }
+    },
+    "delta_softmax": {
+      "params": 560416,
+      "intermediate_size": 384,
+      "best_lr": 0.002,
+      "selected_attempt": 0,
+      "selected_seed": 42,
+      "snapped": true,
+      "official_model_class": "delta_softmax.modeling.CausalSequenceLM",
+      "train_tail": {
+        "step": 3600.0,
+        "ce": 4.9072059482568875e-05
+      },
+      "lr_sweep": [
+        {
+          "lr": 0.0005,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 0.00018453986558597535,
+          "val_1x_score": 0.032684539865585976,
+          "val_1x_kept_block_frac": 1.0
+        },
+        {
+          "lr": 0.001,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 8.28447809908539e-05,
+          "val_1x_score": 0.030401855197657524,
+          "val_1x_kept_block_frac": 0.9563802083333334
+        },
+        {
+          "lr": 0.002,
+          "attempt": 0,
+          "snapped": true,
+          "val_1x_acc": 1.0,
+          "val_1x_loss": 6.341392872855067e-05,
+          "val_1x_score": 0.017052346220395222,
+          "val_1x_kept_block_frac": 0.6897786458333334
+        }
+      ],
+      "final_margins": [
+        [
+          0.32164233922958374,
+          0.3276180624961853,
+          0.32494667172431946,
+          0.32578763365745544
+        ],
+        [
+          0.32522353529930115,
+          0.34294331073760986,
+          0.3216387927532196,
+          0.33567580580711365
+        ]
+      ],
+      "in_dist": {
+        "loss": 7.827246736269444e-05,
+        "acc": 1.0,
+        "seq_len": 50
+      },
+      "hard_evict_in_dist": {
+        "loss": 7.824358181096613e-05,
+        "acc": 1.0,
+        "kept_block_frac": 0.6998697916666666,
+        "aborted_kept_block_frac": 0.7387938060309699,
+        "committed_kept_block_frac": 0.6739837398373983
+      },
+      "extrapolate_4x": {
+        "loss": 0.03464479744434357,
+        "acc": 0.9921875,
+        "seq_len": 194
+      },
+      "hard_evict_4x": {
+        "loss": 0.03464684635400772,
+        "acc": 0.9921875,
+        "kept_block_frac": 0.6429850260416666,
+        "aborted_kept_block_frac": 0.6443834396794776,
+        "committed_kept_block_frac": 0.6412867183276266
+      }
+    }
+  }
+}

@@ -36,7 +36,7 @@
 | **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | 2048&nbsp;MB | 54.87% | 1,745/2,048 | 78.86% | 2,097&nbsp;MB&nbsp;(3.9×,&nbsp;0.0&nbsp;B/tok) |
 | **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | 640&nbsp;MB | 46.92% | 638/640 | — | **689&nbsp;MB**&nbsp;(12.0×,&nbsp;0.0&nbsp;B/tok) |
 
-> BF16 evaluation via EvalScope 1.15.1 (5-task reasoning/instruction suite and LongBench v2 503 Qs with 32K Thinking CoT). On 128K NVIDIA RULER (`lm-eval` 0.4.13), 640 MB reaches 68.49% vs. 27.90% for StreamingLLM.
+> BF16 evaluation via EvalScope 1.15.1 (5-task reasoning/instruction suite and LongBench v2 503 Qs with 32K Thinking CoT). On full 500-prompt 128K NVIDIA RULER (`lm-eval` 0.4.13, 6,500 prompts), 640 MB reaches 68.34% vs. 28.25% for StreamingLLM (2048 MB reaches 78.99% vs. 94.00% full memory).
 
 ### 2. Matched-Backbone Pretraining (345M, 7.52B Tokens on FineWeb-Edu 4K)
 
@@ -44,10 +44,11 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Transformer++ | 336.1M | 13.05 | 100.0% | 31.54 | 44.7% | 46.62 |
 | Gated&nbsp;DeltaNet | 424.8M | 12.53 | Linear | 29.49 | **45.6%** | **19.85** |
+| Gated&nbsp;DeltaNet&#8209;H&nbsp;(3:1) | 402.6M | 12.50 | 25.0% | 29.44 | 44.5% | 21.17 |
 | **Delta&#8209;Softmax** | 348.9M | 13.16/13.16 | 49.2% | 31.20/31.19 | 44.7/44.7% | 27.22/23.74 |
 | **Delta&#8209;Softmax&#8209;H&nbsp;(3:1)** | 405.8M | **12.45/12.45** | **11.9%** | **29.20/29.13** | **45.6/45.6%** | 22.70/22.62 |
 
-> Ours reports Soft Read / Hard Evict (ε = 0.01) from a single checkpoint. PG19 evaluates the full 100-book test split; on 4K RULER diverse essays (500 prompts), Delta-Softmax-H reaches 62.0% vs. 11.2% for Gated DeltaNet.
+> Ours reports Soft Read / Hard Evict (ε = 0.01) from a single checkpoint. PG19 evaluates the full 100-book test split; on 4K RULER diverse essays (500 prompts), Delta-Softmax-H reaches 62.0% vs. 38.8% for Gated DeltaNet-H (3:1) and 11.2% for Gated DeltaNet.
 
 ---
 

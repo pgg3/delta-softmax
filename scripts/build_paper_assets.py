@@ -157,6 +157,179 @@ def _curve_point(d: dict[str, Any], target_tokens: int) -> dict[str, Any] | None
 
 def build_tab1_synthetic(results_dir: Path, out_path: Path) -> None:
     syn_dir = results_dir / "exp1_synthetic"
+    v4_sum = _load_json(syn_dir / "synth_v4_clean_3seed_summary.json")
+    if v4_sum is not None:
+        k32 = v4_sum.get("mqar_k32") or {}
+        k256 = v4_sum.get("mqar_k256") or {}
+        scr_base = v4_sum.get("scoped_scratchpad_b4") or {}
+        scr_bud = v4_sum.get("scoped_scratchpad_b4_budget") or {}
+
+        def _m(arch_d: dict[str, Any] | None, key: str) -> float | None:
+            if not arch_d or not isinstance(arch_d.get(key), dict):
+                return None
+            v = arch_d[key].get("mean")
+            return float(v) if v is not None else None
+
+        def _f1(v: float | None) -> str:
+            return f"{v:.1f}" if v is not None else TBD
+
+        def _pair(arch_d: dict[str, Any] | None, prefix: str) -> str:
+            c = _m(arch_d, f"{prefix}_cold_acc")
+            h = _m(arch_d, f"{prefix}_hot_acc")
+            if c is None or h is None:
+                return TBD
+            return f"{c:.1f}/{h:.1f}"
+
+        # (label, cols, mid_before, row_kind: "base" | "ablat" | "ours")
+        raw_rows: list[tuple[str, list[str], bool, str]] = []
+        for arch, label, kv_tag in [
+            ("transformer_pp", "Transformer++", "100.0"),
+            ("transformer_pp_nope", "Transformer++ (NoPE)", "100.0"),
+            ("fox", "FoX", "100.0"),
+            ("diff_attn", "Differential Transformer", "100.0"),
+            ("gated_deltanet", "Gated DeltaNet", "Linear"),
+        ]:
+            r32, r256, rs = k32.get(arch), k256.get(arch), scr_base.get(arch)
+            cols = [
+                _pair(r32, "in_dist"),
+                _f1(_m(r32, "extrapolate_8x_acc")),
+                kv_tag,
+                _pair(r256, "in_dist"),
+                _f1(_m(r256, "extrapolate_4x_acc")),
+                kv_tag,
+                _pair(r256, "extrapolate_8x"),
+                kv_tag,
+                _f1(_m(rs, "in_dist_acc")),
+                _f1(_m(rs, "extrapolate_4x_acc")),
+                kv_tag,
+            ]
+            raw_rows.append((label, cols, False, "base"))
+
+        k0_32, k0_256, k0_sb = k32.get("delta_softmax_k0"), k256.get("delta_softmax_k0"), scr_bud.get("delta_softmax_k0")
+        raw_rows.append(
+            (
+                r"Delta-Softmax ($\kappa \equiv 0$, Hard)",
+                [
+                    _pair(k0_32, "hard_evict_in_dist"),
+                    _f1(_m(k0_32, "hard_evict_8x_acc")),
+                    _f1(_m(k0_32, "hard_evict_8x_kept_pct")),
+                    _pair(k0_256, "hard_evict_in_dist"),
+                    _f1(_m(k0_256, "hard_evict_4x_acc")),
+                    _f1(_m(k0_256, "hard_evict_4x_kept_pct")),
+                    _pair(k0_256, "hard_evict_8x"),
+                    _f1(_m(k0_256, "hard_evict_8x_kept_pct")),
+                    _f1(_m(k0_sb, "hard_evict_in_dist_acc")),
+                    _f1(_m(k0_sb, "hard_evict_4x_acc")),
+                    _f1(_m(k0_sb, "hard_evict_4x_kept_pct")),
+                ],
+                True,
+                "ablat",
+            )
+        )
+
+        ds32, ds256, ds_sb = k32.get("delta_softmax"), k256.get("delta_softmax"), scr_bud.get("delta_softmax")
+        raw_rows.append(
+            (
+                "Delta-Softmax (Soft Read)",
+                [
+                    _pair(ds32, "in_dist"),
+                    _f1(_m(ds32, "extrapolate_8x_acc")),
+                    "100.0",
+                    _pair(ds256, "in_dist"),
+                    _f1(_m(ds256, "extrapolate_4x_acc")),
+                    "100.0",
+                    _pair(ds256, "extrapolate_8x"),
+                    "100.0",
+                    _f1(_m(ds_sb, "in_dist_acc")),
+                    _f1(_m(ds_sb, "extrapolate_4x_acc")),
+                    "100.0",
+                ],
+                False,
+                "ours",
+            )
+        )
+        raw_rows.append(
+            (
+                r"\textbf{Delta-Softmax (Hard Evict)}",
+                [
+                    _pair(ds32, "hard_evict_in_dist"),
+                    _f1(_m(ds32, "hard_evict_8x_acc")),
+                    _f1(_m(ds32, "hard_evict_8x_kept_pct")),
+                    _pair(ds256, "hard_evict_in_dist"),
+                    _f1(_m(ds256, "hard_evict_4x_acc")),
+                    _f1(_m(ds256, "hard_evict_4x_kept_pct")),
+                    _pair(ds256, "hard_evict_8x"),
+                    _f1(_m(ds256, "hard_evict_8x_kept_pct")),
+                    _f1(_m(ds_sb, "hard_evict_in_dist_acc")),
+                    _f1(_m(ds_sb, "hard_evict_4x_acc")),
+                    _f1(_m(ds_sb, "hard_evict_4x_kept_pct")),
+                ],
+                False,
+                "ours",
+            )
+        )
+
+        # Bold best among non-ablation rows (avoid bolding degenerate low-kept from collapsed k=0 ablation)
+        col_modes = ("pair", "max", "min", "pair", "max", "min", "pair", "min", "max", "max", "min")
+        for c_idx, mode in enumerate(col_modes):
+            parsed: list[tuple[int, float]] = []
+            for r_idx, (_, cols, _, kind) in enumerate(raw_rows):
+                if kind == "ablat":
+                    continue
+                cell = cols[c_idx]
+                if mode == "pair" and "/" in cell and "TBD" not in cell:
+                    a_s, b_s = cell.split("/", 1)
+                    parsed.append((r_idx, float(a_s) + float(b_s)))
+                else:
+                    try:
+                        parsed.append((r_idx, float(cell)))
+                    except ValueError:
+                        continue
+            if not parsed:
+                continue
+            best_v = min(v for _, v in parsed) if mode == "min" else max(v for _, v in parsed)
+            for r_idx, val in parsed:
+                if abs(val - best_v) <= 1e-6:
+                    raw_rows[r_idx][1][c_idx] = rf"\textbf{{{raw_rows[r_idx][1][c_idx]}}}"
+
+        row_lines: list[str] = []
+        for label, cols, mid_before, kind in raw_rows:
+            if mid_before:
+                row_lines.append(r"        \midrule")
+            if kind == "ours":
+                row_lines.append(r"        \rowcolor{oursrow}")
+            elif kind == "ablat":
+                row_lines.append(r"        \rowcolor{ablatrow}")
+            row_lines.append(f"        {label} & " + " & ".join(cols) + r" \\")
+        rows = "\n".join(row_lines)
+
+        tex = rf"""% AUTO-GENERATED BY scripts/build_paper_assets.py -- DO NOT HAND-EDIT
+\begin{{table*}}[t]
+  \caption{{\textbf{{Controlled synthetic mechanism benchmarks and zero-shot $8\times$ extrapolation ($3$-seed mean, zero retries).}} Models ($2$L, $D{{=}}128$, $d_k{{=}}32$, GDN rank $R_{{\mathrm{{tot}}}}{{=}}128$) evaluate Soft Read and Hard Evict from one checkpoint per seed ($42$--$44$). Kept (\%) is terminal retained pages ($\downarrow$); Scoped Scratchpad applies the soft budget tail (SDs and post-hoc audits in \cref{{app:synth_full}}).}}
+  \label{{tab:synthetic}}
+  \begin{{center}}
+    \begin{{small}}
+      \setlength{{\tabcolsep}}{{1.3pt}}
+      \resizebox{{\textwidth}}{{!}}{{%
+      \begin{{tabular}}{{lccccccccccc}}
+        \toprule
+        & \multicolumn{{3}}{{c}}{{\textbf{{MQAR-Overwrite ($K=32$)}}}} & \multicolumn{{5}}{{c}}{{\textbf{{MQAR-Overwrite ($K=256=2R_{{\mathrm{{tot}}}}$)}}}} & \multicolumn{{3}}{{c}}{{\textbf{{Scoped Scratchpad}}}} \\
+        \cmidrule(lr){{2-4}} \cmidrule(lr){{5-9}} \cmidrule(l){{10-12}}
+        & \textbf{{0.4K ($1\times$)}} & \multicolumn{{2}}{{c}}{{\textbf{{3.1K ($8\times$)}}}} & \textbf{{3.1K ($1\times$)}} & \multicolumn{{2}}{{c}}{{\textbf{{12.3K ($4\times$)}}}} & \multicolumn{{2}}{{c}}{{\textbf{{24.6K ($8\times$)}}}} & \textbf{{$1\times$}} & \multicolumn{{2}}{{c}}{{\textbf{{$4\times$}}}} \\
+        \cmidrule(lr){{2-2}} \cmidrule(lr){{3-4}} \cmidrule(lr){{5-5}} \cmidrule(lr){{6-7}} \cmidrule(lr){{8-9}} \cmidrule(lr){{10-10}} \cmidrule(l){{11-12}}
+        \textbf{{Model}} & \textbf{{Cold/Hot}} & \textbf{{Overall}} & \textbf{{Kept (\%)}} & \textbf{{Cold/Hot}} & \textbf{{Overall}} & \textbf{{Kept (\%)}} & \textbf{{Cold/Hot}} & \textbf{{Kept (\%)}} & \textbf{{Acc.}} & \textbf{{Acc.}} & \textbf{{Kept (\%)}} \\
+        \midrule
+{rows}
+        \bottomrule
+      \end{{tabular}}%
+      }}
+    \end{{small}}
+  \end{{center}}
+\end{{table*}}
+"""
+        out_path.write_text(tex, encoding="utf-8")
+        return
+
     k32_obj = _load_json(syn_dir / "mqar_k32.json")
     k256_obj = _load_json(syn_dir / "mqar_k256.json")
     scr_obj = _load_json(syn_dir / "scoped_scratchpad_b4.json")
@@ -485,7 +658,7 @@ def build_tab2_granularity_125m(results_dir: Path, out_path: Path) -> None:
     hw_short = "NVIDIA A800-80GB" if g is None else str(g.get("hardware_short") or "NVIDIA A800-80GB")
     tex = rf"""% AUTO-GENERATED BY scripts/build_paper_assets.py -- DO NOT HAND-EDIT
 \begin{{table*}}[t]
-  \caption{{\textbf{{Native $125\text{{M}}$-scale pretraining on FineWeb-Edu ($4\text{{K}}$ context, matched $D_{{\mathrm{{ff}}}} = 2{{,}}048$, Mistral $32\text{{K}}$ tokenizer).}} Ours rows report \textbf{{Soft/Hard}} PPL and Bits-Per-Byte (BPB) pairs ($\varepsilon = 0.01$) from the same checkpoint; KV Mem.\ reports terminal active attention KV on packed $4\text{{K}}$ FineWeb-Edu vs.\ Transformer++ (\cref{{app:iso_param}}), and Training ($4\text{{K}}$) measures single-GPU peak memory and throughput on an idle {hw_short}.}}
+  \caption{{\textbf{{Native $125\text{{M}}$-scale pretraining on FineWeb-Edu ($4\text{{K}}$, $D_{{\mathrm{{ff}}}}{{=}}2{{,}}048$, Mistral $32\text{{K}}$).}} Ours reports \textbf{{Soft/Hard}} PPL and BPB ($\varepsilon{{=}}0.01$) from one checkpoint; KV Mem.\ is terminal packed $4\text{{K}}$ KV vs.\ Transformer++ (\cref{{app:iso_param}}), and Training ($4\text{{K}}$) profiles an idle {hw_short}.}}
   \label{{tab:ablation_evict}}
   \begin{{center}}
     \begin{{small}}
@@ -1195,7 +1368,7 @@ def build_tab4_ckv9b_main(results_dir: Path, out_path: Path) -> None:
         ev_lines.append(f"        {label} & " + " & ".join(cols) + r" \\")
     ev_rows = "\n".join(ev_lines)
 
-    # Part (b): Congested LongBench v2 across pool budgets (strictly single-checkpoint S2-v2 in main/)
+    # Part (b): Congested LongBench v2 across pool budgets (strictly single-checkpoint Full RLSE in main/)
     lb_specs = [
         ("Qwen3.5-9B (Original, Full Memory)", "Unbounded", root / "baselines", "qwen35_orig", "", False, True),
         ("Qwen3.5-9B (StreamingLLM, 640MB)", "640 MB", root / "baselines", "sliding_640mb", "", False, True),
@@ -1413,6 +1586,246 @@ def build_tab6_ckv9b_ablations(results_dir: Path, out_path: Path) -> None:
 
 
 def build_tab_app_d1_k128(results_dir: Path, out_path: Path) -> None:
+    syn_dir = results_dir / "exp1_synthetic"
+    v4_sum = _load_json(syn_dir / "synth_v4_clean_3seed_summary.json")
+    v4_post = _load_json(syn_dir / "synth_v4_posthoc_diagnostics.json")
+    if v4_sum is not None:
+        k128 = v4_sum.get("mqar_k128") or {}
+
+        def _ms(arch_d: dict[str, Any] | None, key: str) -> str:
+            if not arch_d or not isinstance(arch_d.get(key), dict):
+                return TBD
+            m = arch_d[key].get("mean")
+            s = arch_d[key].get("std", 0.0)
+            return rf"${float(m):.1f} \pm {float(s):.1f}$" if m is not None else TBD
+
+        def _pair(arch_d: dict[str, Any] | None, prefix: str) -> str:
+            if not arch_d:
+                return TBD
+            c = (arch_d.get(f"{prefix}_cold_acc") or {}).get("mean")
+            h = (arch_d.get(f"{prefix}_hot_acc") or {}).get("mean")
+            return f"{float(c):.1f}/{float(h):.1f}" if (c is not None and h is not None) else TBD
+
+        def _snap_cnt(arch: str, bk: str = "mqar_k128") -> str:
+            cnt = 0
+            tot = 0
+            for s in (42, 43, 44):
+                sd = _load_json(syn_dir / f"seed_{s}" / f"{bk}.json")
+                if sd and isinstance((sd.get("results") or {}).get(arch), dict):
+                    tot += 1
+                    if sd["results"][arch].get("snapped"):
+                        cnt += 1
+            return f"{cnt}/{tot}" if tot else "--"
+
+        raw_d1: list[tuple[str, str, list[str], bool, str]] = []
+        for arch, label, kv_tag in [
+            ("transformer_pp", "Transformer++", "100.0"),
+            ("transformer_pp_nope", "Transformer++ (NoPE)", "100.0"),
+            ("fox", "FoX", "100.0"),
+            ("diff_attn", "Differential Transformer", "100.0"),
+            ("gated_deltanet", "Gated DeltaNet", "Linear"),
+        ]:
+            r = k128.get(arch)
+            raw_d1.append(
+                (
+                    label,
+                    _snap_cnt(arch),
+                    [
+                        _ms(r, "in_dist_acc"),
+                        _ms(r, "extrapolate_4x_acc"),
+                        _ms(r, "extrapolate_8x_acc"),
+                        _pair(r, "extrapolate_8x"),
+                        kv_tag,
+                    ],
+                    False,
+                    "base",
+                )
+            )
+        k0 = k128.get("delta_softmax_k0")
+        raw_d1.append(
+            (
+                r"Delta-Softmax ($\kappa \equiv 0$, Hard)",
+                _snap_cnt("delta_softmax_k0"),
+                [
+                    _ms(k0, "hard_evict_in_dist_acc"),
+                    _ms(k0, "hard_evict_4x_acc"),
+                    _ms(k0, "hard_evict_8x_acc"),
+                    _pair(k0, "hard_evict_8x"),
+                    _ms(k0, "hard_evict_8x_kept_pct"),
+                ],
+                True,
+                "ablat",
+            )
+        )
+        ds = k128.get("delta_softmax")
+        raw_d1.append(
+            (
+                "Delta-Softmax (Soft Read)",
+                _snap_cnt("delta_softmax"),
+                [
+                    _ms(ds, "in_dist_acc"),
+                    _ms(ds, "extrapolate_4x_acc"),
+                    _ms(ds, "extrapolate_8x_acc"),
+                    _pair(ds, "extrapolate_8x"),
+                    "100.0",
+                ],
+                False,
+                "ours",
+            )
+        )
+        raw_d1.append(
+            (
+                r"\textbf{Delta-Softmax (Hard Evict)}",
+                _snap_cnt("delta_softmax"),
+                [
+                    _ms(ds, "hard_evict_in_dist_acc"),
+                    _ms(ds, "hard_evict_4x_acc"),
+                    _ms(ds, "hard_evict_8x_acc"),
+                    _pair(ds, "hard_evict_8x"),
+                    _ms(ds, "hard_evict_8x_kept_pct"),
+                ],
+                False,
+                "ours",
+            )
+        )
+
+        # Bold best among non-ablation rows
+        for c_idx, mode in enumerate(("ms_max", "ms_max", "ms_max", "pair", "ms_min")):
+            parsed_d1: list[tuple[int, float]] = []
+            for r_idx, (_, _, cols, _, kind) in enumerate(raw_d1):
+                if kind == "ablat":
+                    continue
+                cell = cols[c_idx]
+                if mode == "pair" and "/" in cell:
+                    a_s, b_s = cell.split("/", 1)
+                    parsed_d1.append((r_idx, float(a_s) + float(b_s)))
+                elif cell.startswith("$"):
+                    m_s = cell.strip("$").split(r"\pm")[0].strip()
+                    parsed_d1.append((r_idx, float(m_s)))
+                else:
+                    try:
+                        parsed_d1.append((r_idx, float(cell)))
+                    except ValueError:
+                        continue
+            if not parsed_d1:
+                continue
+            best_v = min(v for _, v in parsed_d1) if "min" in mode else max(v for _, v in parsed_d1)
+            for r_idx, val in parsed_d1:
+                if abs(val - best_v) <= 1e-6:
+                    cell_v = raw_d1[r_idx][2][c_idx]
+                    if cell_v.startswith("$") and cell_v.endswith("$"):
+                        raw_d1[r_idx][2][c_idx] = rf"\textbf{{\boldmath{cell_v}}}"
+                    else:
+                        raw_d1[r_idx][2][c_idx] = rf"\textbf{{{cell_v}}}"
+
+        lines = []
+        for label, snap_s, cols, mid_before, kind in raw_d1:
+            if mid_before:
+                lines.append(r"        \midrule")
+            if kind == "ours":
+                lines.append(r"        \rowcolor{oursrow}")
+            elif kind == "ablat":
+                lines.append(r"        \rowcolor{ablatrow}")
+            lines.append(f"        {label} & {snap_s} & " + " & ".join(cols) + r" \\")
+        rows_k128 = "\n".join(lines)
+
+        tex_parts = [
+            rf"""% AUTO-GENERATED BY scripts/build_paper_assets.py -- DO NOT HAND-EDIT
+\begin{{table}}[!htb]
+  \caption{{\textbf{{Full-rank MQAR-Overwrite extrapolation at $K = 128 = R_{{\mathrm{{tot}}}}$ across $3$ seeds ($42$--$44$, zero retries).}} Models ($2$ layers, $D = 128$, $d_k = 32$) train at $1.5\text{{K}}$ tokens ($1\times$) and extrapolate zero-shot to $6.1\text{{K}}$ ($4\times$) and $12.3\text{{K}}$ ($8\times$); Conv.\ reports seeds converging to $1\times$ recall.}}
+  \label{{tab:app_k128}}
+  \begin{{center}}
+    \begin{{small}}
+      \setlength{{\tabcolsep}}{{3.2pt}}
+      \resizebox{{\textwidth}}{{!}}{{%
+      \begin{{tabular}}{{lcccccc}}
+        \toprule
+        & & \textbf{{1.5K ($1\times$)}} & \textbf{{6.1K ($4\times$)}} & \multicolumn{{3}}{{c}}{{\textbf{{12.3K ($8\times$)}}}} \\
+        \cmidrule(lr){{3-3}} \cmidrule(lr){{4-4}} \cmidrule(l){{5-7}}
+        \textbf{{Model}} & \textbf{{Conv.}} & \textbf{{Acc.\ (\%)}} & \textbf{{Acc.\ (\%)}} & \textbf{{Overall (\%)}} & \textbf{{Cold/Hot}} & \textbf{{Kept (\%)}} \\
+        \midrule
+{rows_k128}
+        \bottomrule
+      \end{{tabular}}%
+      }}
+    \end{{small}}
+  \end{{center}}
+\end{{table}}"""
+        ]
+
+        if v4_post is not None:
+            shuf = v4_post.get("cross_round_shuffle_summary_pct") or {}
+            ret = v4_post.get("prequery_retention_summary_pct") or {}
+            audit_lines: list[str] = []
+            for k_idx, (k_key, k_lbl) in enumerate([("mqar_k32_8x", "$K=32$"), ("mqar_k128_8x", "$K=128$"), ("mqar_k256_8x", "$K=256$")]):
+                if k_idx > 0:
+                    audit_lines.append(r"        \midrule")
+                sh_k = shuf.get(k_key) or {}
+                rt_k = ret.get(k_key) or {}
+                k_rows: list[tuple[str, str, float | None, float | None, float | None, str, str, str, str, str]] = []
+                for arch, a_lbl, r_style in [
+                    ("fox", "FoX", ""),
+                    ("gated_deltanet", "Gated DeltaNet", ""),
+                    ("delta_softmax_k0", r"Delta-Softmax ($\kappa \equiv 0$)", r"\rowcolor{ablatrow}"),
+                    ("delta_softmax", r"\textbf{Delta-Softmax (Ours)}", r"\rowcolor{oursrow}"),
+                ]:
+                    sv = sh_k.get(arch) or {}
+                    rv = rt_k.get(arch) or {}
+                    o_m = (sv.get("orig_acc") or {}).get("mean")
+                    o_s = (sv.get("orig_acc") or {}).get("std", 0.0)
+                    sh_m = (sv.get("shuffled_acc") or {}).get("mean")
+                    d_m = (sv.get("delta_acc") or {}).get("mean")
+                    pq_m = (rv.get("pre_query_kept_block_frac") or {}).get("mean")
+                    tm_m = (rv.get("terminal_kept_block_frac") or {}).get("mean")
+                    l1_m = (rv.get("layer1_cold_init_alive_frac") or {}).get("mean")
+                    orig_s = rf"${float(o_m):.1f} \pm {float(o_s):.1f}$" if o_m is not None else "--"
+                    shuf_s = f"{float(sh_m):.1f}" if sh_m is not None else "--"
+                    del_s = f"${float(d_m):+.1f}$" if d_m is not None else "--"
+                    pq_s = f"{float(pq_m):.1f}" if pq_m is not None else ("Linear" if arch == "gated_deltanet" else "100.0")
+                    tm_s = f"{float(tm_m):.1f}" if tm_m is not None else ("Linear" if arch == "gated_deltanet" else "100.0")
+                    l1_s = f"{float(l1_m):.1f}" if l1_m is not None else "--"
+                    k_rows.append((arch, a_lbl, o_m, sh_m, l1_m, orig_s, shuf_s, del_s, pq_s, tm_s, l1_s, r_style))
+                best_o = max((r[2] for r in k_rows if r[0] != "delta_softmax_k0" and r[2] is not None), default=None)
+                best_sh = max((r[3] for r in k_rows if r[0] != "delta_softmax_k0" and r[3] is not None), default=None)
+                best_l1 = max((r[4] for r in k_rows if r[4] is not None), default=None)
+                for arch, a_lbl, o_m, sh_m, l1_m, orig_s, shuf_s, del_s, pq_s, tm_s, l1_s, r_style in k_rows:
+                    if arch != "delta_softmax_k0" and best_o is not None and o_m is not None and abs(o_m - best_o) <= 1e-6:
+                        orig_s = rf"\textbf{{\boldmath{orig_s}}}"
+                    if arch != "delta_softmax_k0" and best_sh is not None and sh_m is not None and abs(sh_m - best_sh) <= 1e-6:
+                        shuf_s = rf"\textbf{{{shuf_s}}}"
+                    if best_l1 is not None and l1_m is not None and abs(l1_m - best_l1) <= 1e-6:
+                        l1_s = rf"\textbf{{{l1_s}}}"
+                    if r_style:
+                        audit_lines.append(f"        {r_style}")
+                    audit_lines.append(f"        {k_lbl} & {a_lbl} & {orig_s} & {shuf_s} & {del_s} & {pq_s} & {tm_s} & {l1_s} \\\\")
+            audit_rows = "\n".join(audit_lines)
+            tex_parts.append(
+                rf"""
+\begin{{table}}[!htb]
+  \caption{{\textbf{{Post-hoc cross-round shuffle invariance and pre-query retention audit at $8\times$ extrapolation ($93/93$ verified checkpoints across $3$ seeds).}} Cross-round shuffle randomizes overwrite order across rounds to rule out positional shortcuts ($\Delta = \text{{Shuffled}} - \text{{Orig}}$). Pre-Query Kept measures active KV pages immediately before the first query arrives, and L1 Cold Alive measures Layer-1 survival of initial cold keys under Hard Evict.}}
+  \label{{tab:app_synth_posthoc}}
+  \begin{{center}}
+    \begin{{small}}
+      \setlength{{\tabcolsep}}{{3.0pt}}
+      \resizebox{{\textwidth}}{{!}}{{%
+      \begin{{tabular}}{{llcccccc}}
+        \toprule
+        & & \multicolumn{{3}}{{c}}{{\textbf{{Cross-Round Shuffle ($8\times$, \%)}}}} & \multicolumn{{3}}{{c}}{{\textbf{{Pre-Query Retention ($8\times$, \%)}}}} \\
+        \cmidrule(lr){{3-5}} \cmidrule(l){{6-8}}
+        \textbf{{Regime}} & \textbf{{Model}} & \textbf{{Orig ($\uparrow$)}} & \textbf{{Shuffled ($\uparrow$)}} & \textbf{{$\Delta$}} & \textbf{{Pre-Query Kept}} & \textbf{{Terminal Kept}} & \textbf{{L1 Cold Alive}} \\
+        \midrule
+{audit_rows}
+        \bottomrule
+      \end{{tabular}}%
+      }}
+    \end{{small}}
+  \end{{center}}
+\end{{table}}"""
+            )
+
+        out_path.write_text("\n".join(tex_parts) + "\n", encoding="utf-8")
+        return
+
     d = _load_json(results_dir / "exp1_synthetic" / "mqar_k128.json")
     res = d.get("results") if d else None
 
@@ -1690,8 +2103,8 @@ def build_tab_app_d2_telemetry(results_dir: Path, out_path: Path) -> None:
         if wall_ruler and isinstance(wall_ruler.get("models"), dict):
             w_map = wall_ruler["models"]
             w_specs = [
-                ("ckv9b_2048mb_wall_rope", "Wall-Clock RoPE (2048MB)", r"\rowcolor{ablatrow}"),
-                ("ckv9b_640mb_wall_rope", "Wall-Clock RoPE (640MB)", r"\rowcolor{ablatrow}"),
+                ("ckv9b_2048mb_wall_rope", r"Wall-Clock RoPE (2048MB)$^\dagger$", r"\rowcolor{ablatrow}"),
+                ("ckv9b_640mb_wall_rope", r"Wall-Clock RoPE (640MB)$^\dagger$", r"\rowcolor{ablatrow}"),
             ]
             w_emitted = False
             for key, label, r_style in w_specs:
@@ -1707,10 +2120,18 @@ def build_tab_app_d2_telemetry(results_dir: Path, out_path: Path) -> None:
                 r_lines.append(f"        {label} & " + " & ".join(vals) + r" \\")
         if r_lines:
             r_rows = "\n".join(r_lines)
+            lim_n = int(ruler.get("limit_per_task") or 100)
+            tot_n = lim_n * int(ruler.get("num_tasks") or 13)
+            tot_s = f"{tot_n:,}".replace(",", "{,}")
+            dagger_note = (
+                r" ${}^\dagger$Wall-Clock RoPE ablation uses $100$ prompts per task ($1{,}300$ per length)."
+                if (wall_ruler and lim_n != 100)
+                else ""
+            )
             tex_parts.append(
                 rf"""
 \begin{{table}}[!htb]
-  \caption{{\textbf{{Official $13$-task NVIDIA RULER retrieval accuracy (\%, $100$ prompts per task across $4\text{{K}}$--$128\text{{K}}$ via \texttt{{lm-eval}} \texttt{{0.4.13}}).}} A $640\text{{ MB}}$ static pool holds $\sim 19.9\text{{K}}$ tokens per attention layer ($0.0\text{{ B/tok}}$), forcing heavy eviction at $32\text{{K}}$--$128\text{{K}}$.}}
+  \caption{{\textbf{{Official $13$-task NVIDIA RULER retrieval accuracy (\%, ${lim_n}$ prompts per task / ${tot_s}$ per length across $4\text{{K}}$--$128\text{{K}}$ via \texttt{{lm-eval}} \texttt{{0.4.13}}).}} A $640\text{{ MB}}$ static pool holds $\sim 19.9\text{{K}}$ tokens per attention layer ($0.0\text{{ B/tok}}$), forcing heavy eviction at $32\text{{K}}$--$128\text{{K}}$.{dagger_note}}}
   \label{{tab:app_ruler}}
   \begin{{center}}
     \begin{{small}}
@@ -1777,11 +2198,7 @@ def build_tab_app_d3_gates(results_dir: Path, out_path: Path) -> None:
 
 def build_fig1c_extrapolation(results_dir: Path, out_path: Path) -> None:
     syn_dir = results_dir / "exp1_synthetic"
-    k32 = _load_json(syn_dir / "mqar_k32.json")
-    k128 = _load_json(syn_dir / "mqar_k128.json")
-    k256 = _load_json(syn_dir / "mqar_k256.json")
-    if not (k32 and k128 and k256):
-        return
+    v4_sum = _load_json(syn_dir / "synth_v4_clean_3seed_summary.json")
     try:
         import matplotlib.pyplot as plt
         from palette import SCHEME_A, apply_mpl_defaults
@@ -1789,24 +2206,48 @@ def build_fig1c_extrapolation(results_dir: Path, out_path: Path) -> None:
         print("[build_paper_assets] matplotlib not installed; skipping fig1c_extrapolation rebuild")
         return
 
-    r32, r128, r256 = k32["results"], k128["results"], k256["results"]
-
-    def _min_ch8(res_map: dict[str, Any], arch: str, hard: bool = False) -> float:
-        key = "hard_evict_8x" if hard else "extrapolate_8x"
-        entry = res_map[arch][key]
-        cold = float(entry.get("cold_acc", entry["acc"]))
-        hot = float(entry.get("hot_acc", entry["acc"]))
-        return min(cold, hot) * 100.0
-
     xs = [0, 1, 2]
-    series = [
-        ("Delta-Softmax", [_min_ch8(r32, "delta_softmax", True), _min_ch8(r128, "delta_softmax", True), _min_ch8(r256, "delta_softmax", True)], SCHEME_A["ours"], "-", "o", 2.6),
-        ("Gated DeltaNet", [_min_ch8(r32, "gated_deltanet"), _min_ch8(r128, "gated_deltanet"), _min_ch8(r256, "gated_deltanet")], SCHEME_A["comp"], "--", "s", 2.1),
-        ("FoX", [_min_ch8(r32, "fox"), _min_ch8(r128, "fox"), _min_ch8(r256, "fox")], SCHEME_A["keep"], ":", "v", 2.0),
-        ("Diff. Transformer", [_min_ch8(r32, "diff_attn"), _min_ch8(r128, "diff_attn"), _min_ch8(r256, "diff_attn")], SCHEME_A["aux"], "-.", "^", 1.85),
-        ("Transformer++", [_min_ch8(r32, "transformer_pp"), _min_ch8(r128, "transformer_pp"), _min_ch8(r256, "transformer_pp")], SCHEME_A["base"], "--", "D", 1.85),
-    ]
-    kv256 = float(r256["delta_softmax"]["hard_evict_8x"].get("kept_block_frac", 0.015)) * 100.0
+    if v4_sum is not None:
+        r32, r128, r256 = v4_sum["mqar_k32"], v4_sum["mqar_k128"], v4_sum["mqar_k256"]
+
+        def _ms3(arch: str, key: str) -> tuple[list[float], list[float]]:
+            means = [float(r[arch][key]["mean"]) for r in (r32, r128, r256)]
+            stds = [float(r[arch][key].get("std", 0.0)) for r in (r32, r128, r256)]
+            return means, stds
+
+        series_v4 = [
+            ("Delta-Softmax", *_ms3("delta_softmax", "hard_evict_8x_min_ch_acc"), SCHEME_A["ours"], "-", "o", 2.6),
+            ("Gated DeltaNet", *_ms3("gated_deltanet", "extrapolate_8x_min_ch_acc"), SCHEME_A["comp"], "--", "s", 2.1),
+            ("FoX", *_ms3("fox", "extrapolate_8x_min_ch_acc"), SCHEME_A["keep"], ":", "v", 2.0),
+            ("Diff. Transformer", *_ms3("diff_attn", "extrapolate_8x_min_ch_acc"), SCHEME_A["aux"], "-.", "^", 1.85),
+            ("Transformer++", *_ms3("transformer_pp", "extrapolate_8x_min_ch_acc"), SCHEME_A["base"], "--", "D", 1.85),
+        ]
+        kv256 = float(r256["delta_softmax"]["hard_evict_8x_kept_pct"]["mean"])
+        xticklabels = ["32 (3.1K)", "128 (12.3K)", "256 (24.6K)"]
+    else:
+        k32 = _load_json(syn_dir / "mqar_k32.json")
+        k128 = _load_json(syn_dir / "mqar_k128.json")
+        k256 = _load_json(syn_dir / "mqar_k256.json")
+        if not (k32 and k128 and k256):
+            return
+        r32, r128, r256 = k32["results"], k128["results"], k256["results"]
+
+        def _min_ch8(res_map: dict[str, Any], arch: str, hard: bool = False) -> float:
+            key = "hard_evict_8x" if hard else "extrapolate_8x"
+            entry = res_map[arch][key]
+            cold = float(entry.get("cold_acc", entry["acc"]))
+            hot = float(entry.get("hot_acc", entry["acc"]))
+            return min(cold, hot) * 100.0
+
+        series_v4 = [
+            ("Delta-Softmax", [_min_ch8(r32, "delta_softmax", True), _min_ch8(r128, "delta_softmax", True), _min_ch8(r256, "delta_softmax", True)], [0.0, 0.0, 0.0], SCHEME_A["ours"], "-", "o", 2.6),
+            ("Gated DeltaNet", [_min_ch8(r32, "gated_deltanet"), _min_ch8(r128, "gated_deltanet"), _min_ch8(r256, "gated_deltanet")], [0.0, 0.0, 0.0], SCHEME_A["comp"], "--", "s", 2.1),
+            ("FoX", [_min_ch8(r32, "fox"), _min_ch8(r128, "fox"), _min_ch8(r256, "fox")], [0.0, 0.0, 0.0], SCHEME_A["keep"], ":", "v", 2.0),
+            ("Diff. Transformer", [_min_ch8(r32, "diff_attn"), _min_ch8(r128, "diff_attn"), _min_ch8(r256, "diff_attn")], [0.0, 0.0, 0.0], SCHEME_A["aux"], "-.", "^", 1.85),
+            ("Transformer++", [_min_ch8(r32, "transformer_pp"), _min_ch8(r128, "transformer_pp"), _min_ch8(r256, "transformer_pp")], [0.0, 0.0, 0.0], SCHEME_A["base"], "--", "D", 1.85),
+        ]
+        kv256 = float(r256["delta_softmax"]["hard_evict_8x"].get("kept_block_frac", 0.015)) * 100.0
+        xticklabels = ["32 (3.8K)", "128 (15.4K)", "256 (30.7K)"]
 
     apply_mpl_defaults(
         **{
@@ -1820,9 +2261,13 @@ def build_fig1c_extrapolation(results_dir: Path, out_path: Path) -> None:
     )
     fig, ax = plt.subplots(figsize=(4.05, 3.00))
     ax.axvline(1.0, color=SCHEME_A["muted"], linestyle="--", linewidth=1.2, zorder=1)
-    ax.text(1.05, 48.0, "Linear rank\n" + r"$R_{\mathrm{tot}} = 128$", color=SCHEME_A["spine"], fontsize=9.0, ha="left", va="center", linespacing=1.15)
+    ax.text(1.05, 40.0, "Linear rank\n" + r"$R_{\mathrm{tot}} = 128$", color=SCHEME_A["spine"], fontsize=9.0, ha="left", va="center", linespacing=1.15)
 
-    for idx, (label, ys, color, ls, marker, lw) in enumerate(series):
+    for idx, (label, ys, sds, color, ls, marker, lw) in enumerate(series_v4):
+        if any(sd > 0.1 for sd in sds):
+            lo = [max(0.0, y - s) for y, s in zip(ys, sds)]
+            hi = [min(100.0, y + s) for y, s in zip(ys, sds)]
+            ax.fill_between(xs, lo, hi, color=color, alpha=0.12, linewidth=0.0, zorder=2)
         ax.plot(
             xs,
             ys,
@@ -1838,21 +2283,21 @@ def build_fig1c_extrapolation(results_dir: Path, out_path: Path) -> None:
         )
 
     ax.annotate(
-        f"{kv256:.1f}% kept",
-        xy=(1.96, series[0][1][2] - 1.2),
-        xytext=(1.28, 86.0),
+        f"{series_v4[0][1][2]:.1f}% ({kv256:.0f}% kept)",
+        xy=(1.96, series_v4[0][1][2] + 1.8),
+        xytext=(1.08, 104.5),
         color=SCHEME_A["ours"],
-        fontsize=9.6,
+        fontsize=9.0,
         fontweight="bold",
-        arrowprops=dict(arrowstyle="->", color=SCHEME_A["ours"], lw=1.3, shrinkA=3, shrinkB=4),
+        arrowprops=dict(arrowstyle="->", color=SCHEME_A["ours"], lw=1.2, shrinkA=3, shrinkB=4, connectionstyle="arc3,rad=-0.10"),
     )
 
     ax.set_xticks(xs)
-    ax.set_xticklabels(["32 (3.8K)", "128 (15.4K)", "256 (30.7K)"], fontsize=9.6)
+    ax.set_xticklabels(xticklabels, fontsize=9.6)
     ax.set_xlabel(r"Key–Value Pairs $K$ (Test Tokens)", fontsize=10.6)
     ax.set_ylabel("Min(Cold, Hot) (%)", fontsize=10.6)
     ax.set_xlim(-0.18, 2.18)
-    ax.set_ylim(-4.0, 106.0)
+    ax.set_ylim(-4.0, 114.0)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.grid(True, linestyle="--", alpha=0.55, color=SCHEME_A["grid"])
     ax.set_axisbelow(True)
@@ -1861,9 +2306,6 @@ def build_fig1c_extrapolation(results_dir: Path, out_path: Path) -> None:
     ax.spines["left"].set_color(SCHEME_A["spine"])
     ax.spines["bottom"].set_color(SCHEME_A["spine"])
     handles, labels = ax.get_legend_handles_labels()
-    # Arrange 2 balanced rows (ncol=3 fills column-by-column):
-    # Row 1: Delta-Softmax | Gated DeltaNet | FoX
-    # Row 2: Diff. Transformer | Transformer++
     leg_order = [0, 3, 1, 4, 2]
     ax.legend(
         [handles[i] for i in leg_order],

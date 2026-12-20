@@ -1,0 +1,4014 @@
+{
+  "mqar_k32": {
+    "transformer_pp": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 99.98,
+        "std": 0.03,
+        "values": [
+          100.0,
+          99.95,
+          100.0
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 99.97,
+        "std": 0.06,
+        "values": [
+          100.0,
+          99.9,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 28.55,
+        "std": 2.15,
+        "values": [
+          28.96,
+          26.22,
+          30.47
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 31.51,
+        "std": 9.52,
+        "values": [
+          32.62,
+          21.48,
+          40.43
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 25.59,
+        "std": 5.23,
+        "values": [
+          25.29,
+          30.96,
+          20.51
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 7.98,
+        "std": 6.45,
+        "values": [
+          1.46,
+          14.36,
+          8.11
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 1.5,
+        "std": 0.79,
+        "values": [
+          0.78,
+          2.34,
+          1.37
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 14.45,
+        "std": 12.11,
+        "values": [
+          2.15,
+          26.37,
+          14.84
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 99.97,
+        "std": 0.06,
+        "values": [
+          100.0,
+          99.9,
+          100.0
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 22.43,
+        "std": 2.53,
+        "values": [
+          25.29,
+          21.48,
+          20.51
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.5,
+        "std": 0.79,
+        "values": [
+          0.78,
+          2.34,
+          1.37
+        ]
+      }
+    },
+    "transformer_pp_nope": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 34.16,
+        "std": 24.58,
+        "values": [
+          5.81,
+          47.12,
+          49.56
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 41.37,
+        "std": 31.87,
+        "values": [
+          4.59,
+          58.69,
+          60.84
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 26.95,
+        "std": 17.31,
+        "values": [
+          7.03,
+          35.55,
+          38.28
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 20.28,
+        "std": 14.52,
+        "values": [
+          3.61,
+          30.22,
+          27.0
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 35.12,
+        "std": 27.05,
+        "values": [
+          4.1,
+          53.81,
+          47.46
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 5.44,
+        "std": 2.0,
+        "values": [
+          3.12,
+          6.64,
+          6.54
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 10.97,
+        "std": 8.51,
+        "values": [
+          1.46,
+          17.87,
+          13.57
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 19.4,
+        "std": 16.52,
+        "values": [
+          1.17,
+          33.4,
+          23.63
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 2.54,
+        "std": 0.9,
+        "values": [
+          1.76,
+          2.34,
+          3.52
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 26.14,
+        "std": 18.71,
+        "values": [
+          4.59,
+          35.55,
+          38.28
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 5.44,
+        "std": 2.0,
+        "values": [
+          3.12,
+          6.64,
+          6.54
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 2.34,
+        "std": 1.17,
+        "values": [
+          1.17,
+          2.34,
+          3.52
+        ]
+      }
+    },
+    "fox": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 99.98,
+        "std": 0.03,
+        "values": [
+          100.0,
+          100.0,
+          99.95
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 99.97,
+        "std": 0.06,
+        "values": [
+          100.0,
+          100.0,
+          99.9
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 82.39,
+        "std": 27.11,
+        "values": [
+          51.12,
+          99.27,
+          96.78
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 64.88,
+        "std": 54.29,
+        "values": [
+          2.25,
+          98.54,
+          93.85
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 99.9,
+        "std": 0.17,
+        "values": [
+          100.0,
+          100.0,
+          99.71
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 51.43,
+        "std": 0.57,
+        "values": [
+          50.78,
+          51.86,
+          51.66
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 2.86,
+        "std": 1.14,
+        "values": [
+          1.56,
+          3.71,
+          3.32
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 99.97,
+        "std": 0.06,
+        "values": [
+          100.0,
+          100.0,
+          99.9
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 64.88,
+        "std": 54.29,
+        "values": [
+          2.25,
+          98.54,
+          93.85
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 2.86,
+        "std": 1.14,
+        "values": [
+          1.56,
+          3.71,
+          3.32
+        ]
+      }
+    },
+    "diff_attn": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 58.45,
+        "std": 36.18,
+        "values": [
+          100.0,
+          41.41,
+          33.94
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 46.0,
+        "std": 47.01,
+        "values": [
+          100.0,
+          23.73,
+          14.26
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 70.9,
+        "std": 25.35,
+        "values": [
+          100.0,
+          59.08,
+          53.61
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 9.36,
+        "std": 9.72,
+        "values": [
+          20.51,
+          2.64,
+          4.93
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 5.18,
+        "std": 4.33,
+        "values": [
+          10.16,
+          3.03,
+          2.34
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 13.54,
+        "std": 15.23,
+        "values": [
+          30.86,
+          2.25,
+          7.52
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 10.16,
+        "std": 15.16,
+        "values": [
+          27.64,
+          2.25,
+          0.59
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 1.11,
+        "std": 0.6,
+        "values": [
+          0.98,
+          1.76,
+          0.59
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 19.21,
+        "std": 30.41,
+        "values": [
+          54.3,
+          2.73,
+          0.59
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 46.0,
+        "std": 47.01,
+        "values": [
+          100.0,
+          23.73,
+          14.26
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 4.92,
+        "std": 4.54,
+        "values": [
+          10.16,
+          2.25,
+          2.34
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.11,
+        "std": 0.6,
+        "values": [
+          0.98,
+          1.76,
+          0.59
+        ]
+      }
+    },
+    "gated_deltanet": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 99.77,
+        "std": 0.39,
+        "values": [
+          100.0,
+          100.0,
+          99.32
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 99.54,
+        "std": 0.79,
+        "values": [
+          100.0,
+          100.0,
+          98.63
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 99.54,
+        "std": 0.79,
+        "values": [
+          100.0,
+          100.0,
+          98.63
+        ]
+      }
+    },
+    "delta_softmax_k0": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 68.98,
+        "std": 53.73,
+        "values": [
+          100.0,
+          100.0,
+          6.93
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 68.23,
+        "std": 55.03,
+        "values": [
+          100.0,
+          100.0,
+          4.69
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 69.73,
+        "std": 52.44,
+        "values": [
+          100.0,
+          100.0,
+          9.18
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 66.81,
+        "std": 54.44,
+        "values": [
+          98.34,
+          98.14,
+          3.96
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 66.11,
+        "std": 52.6,
+        "values": [
+          96.68,
+          96.29,
+          5.37
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 67.51,
+        "std": 56.27,
+        "values": [
+          100.0,
+          100.0,
+          2.54
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 53.81,
+        "std": 41.54,
+        "values": [
+          78.91,
+          76.66,
+          5.86
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 38.61,
+        "std": 29.78,
+        "values": [
+          57.81,
+          53.71,
+          4.3
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 69.01,
+        "std": 53.34,
+        "values": [
+          100.0,
+          99.61,
+          7.42
+        ]
+      },
+      "hard_evict_in_dist_acc": {
+        "n": 3,
+        "mean": 69.03,
+        "std": 53.65,
+        "values": [
+          100.0,
+          100.0,
+          7.08
+        ]
+      },
+      "hard_evict_in_dist_cold_acc": {
+        "n": 3,
+        "mean": 68.2,
+        "std": 55.09,
+        "values": [
+          100.0,
+          100.0,
+          4.59
+        ]
+      },
+      "hard_evict_in_dist_hot_acc": {
+        "n": 3,
+        "mean": 69.86,
+        "std": 52.21,
+        "values": [
+          100.0,
+          100.0,
+          9.57
+        ]
+      },
+      "hard_evict_in_dist_kept_pct": {
+        "n": 3,
+        "mean": 47.29,
+        "std": 7.49,
+        "values": [
+          40.8,
+          45.57,
+          55.49
+        ]
+      },
+      "hard_evict_4x_acc": {
+        "n": 3,
+        "mean": 66.76,
+        "std": 54.44,
+        "values": [
+          98.24,
+          98.14,
+          3.91
+        ]
+      },
+      "hard_evict_4x_cold_acc": {
+        "n": 3,
+        "mean": 66.02,
+        "std": 52.6,
+        "values": [
+          96.48,
+          96.29,
+          5.27
+        ]
+      },
+      "hard_evict_4x_hot_acc": {
+        "n": 3,
+        "mean": 67.51,
+        "std": 56.27,
+        "values": [
+          100.0,
+          100.0,
+          2.54
+        ]
+      },
+      "hard_evict_4x_kept_pct": {
+        "n": 3,
+        "mean": 21.92,
+        "std": 4.64,
+        "values": [
+          16.57,
+          24.57,
+          24.62
+        ]
+      },
+      "hard_evict_8x_acc": {
+        "n": 3,
+        "mean": 53.74,
+        "std": 41.48,
+        "values": [
+          78.71,
+          76.66,
+          5.86
+        ]
+      },
+      "hard_evict_8x_cold_acc": {
+        "n": 3,
+        "mean": 38.48,
+        "std": 29.66,
+        "values": [
+          57.42,
+          53.71,
+          4.3
+        ]
+      },
+      "hard_evict_8x_hot_acc": {
+        "n": 3,
+        "mean": 69.01,
+        "std": 53.34,
+        "values": [
+          100.0,
+          99.61,
+          7.42
+        ]
+      },
+      "hard_evict_8x_kept_pct": {
+        "n": 3,
+        "mean": 13.96,
+        "std": 3.75,
+        "values": [
+          11.08,
+          12.61,
+          18.2
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 68.23,
+        "std": 55.03,
+        "values": [
+          100.0,
+          100.0,
+          4.69
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 65.17,
+        "std": 54.24,
+        "values": [
+          96.68,
+          96.29,
+          2.54
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 38.61,
+        "std": 29.78,
+        "values": [
+          57.81,
+          53.71,
+          4.3
+        ]
+      },
+      "hard_evict_in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 68.2,
+        "std": 55.09,
+        "values": [
+          100.0,
+          100.0,
+          4.59
+        ]
+      },
+      "hard_evict_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 65.1,
+        "std": 54.18,
+        "values": [
+          96.48,
+          96.29,
+          2.54
+        ]
+      },
+      "hard_evict_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 38.48,
+        "std": 29.66,
+        "values": [
+          57.42,
+          53.71,
+          4.3
+        ]
+      }
+    },
+    "delta_softmax": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 99.93,
+        "std": 0.07,
+        "values": [
+          99.85,
+          99.95,
+          100.0
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 99.9,
+        "std": 0.17,
+        "values": [
+          99.71,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 99.97,
+        "std": 0.06,
+        "values": [
+          100.0,
+          99.9,
+          100.0
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 97.72,
+        "std": 1.96,
+        "values": [
+          97.17,
+          96.09,
+          99.9
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 97.92,
+        "std": 2.78,
+        "values": [
+          94.73,
+          99.22,
+          99.8
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 97.53,
+        "std": 3.95,
+        "values": [
+          99.61,
+          92.97,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_hot_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_kept_pct": {
+        "n": 3,
+        "mean": 45.4,
+        "std": 2.01,
+        "values": [
+          43.29,
+          47.3,
+          45.61
+        ]
+      },
+      "hard_evict_4x_acc": {
+        "n": 3,
+        "mean": 99.93,
+        "std": 0.07,
+        "values": [
+          99.85,
+          99.95,
+          100.0
+        ]
+      },
+      "hard_evict_4x_cold_acc": {
+        "n": 3,
+        "mean": 99.9,
+        "std": 0.17,
+        "values": [
+          99.71,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_4x_hot_acc": {
+        "n": 3,
+        "mean": 99.97,
+        "std": 0.06,
+        "values": [
+          100.0,
+          99.9,
+          100.0
+        ]
+      },
+      "hard_evict_4x_kept_pct": {
+        "n": 3,
+        "mean": 18.81,
+        "std": 1.79,
+        "values": [
+          17.89,
+          20.87,
+          17.68
+        ]
+      },
+      "hard_evict_8x_acc": {
+        "n": 3,
+        "mean": 97.75,
+        "std": 1.95,
+        "values": [
+          97.27,
+          96.09,
+          99.9
+        ]
+      },
+      "hard_evict_8x_cold_acc": {
+        "n": 3,
+        "mean": 97.98,
+        "std": 2.67,
+        "values": [
+          94.92,
+          99.22,
+          99.8
+        ]
+      },
+      "hard_evict_8x_hot_acc": {
+        "n": 3,
+        "mean": 97.53,
+        "std": 3.95,
+        "values": [
+          99.61,
+          92.97,
+          100.0
+        ]
+      },
+      "hard_evict_8x_kept_pct": {
+        "n": 3,
+        "mean": 13.76,
+        "std": 2.2,
+        "values": [
+          12.01,
+          16.22,
+          13.05
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 99.87,
+        "std": 0.15,
+        "values": [
+          99.71,
+          99.9,
+          100.0
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 95.83,
+        "std": 3.55,
+        "values": [
+          94.73,
+          92.97,
+          99.8
+        ]
+      },
+      "hard_evict_in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 99.87,
+        "std": 0.15,
+        "values": [
+          99.71,
+          99.9,
+          100.0
+        ]
+      },
+      "hard_evict_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 95.9,
+        "std": 3.52,
+        "values": [
+          94.92,
+          92.97,
+          99.8
+        ]
+      }
+    }
+  },
+  "mqar_k128": {
+    "transformer_pp": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 99.97,
+        "std": 0.06,
+        "values": [
+          100.0,
+          100.0,
+          99.9
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 99.93,
+        "std": 0.11,
+        "values": [
+          100.0,
+          100.0,
+          99.8
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 4.83,
+        "std": 0.68,
+        "values": [
+          5.32,
+          5.13,
+          4.05
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 1.64,
+        "std": 0.22,
+        "values": [
+          1.66,
+          1.86,
+          1.42
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 8.02,
+        "std": 1.19,
+        "values": [
+          8.98,
+          8.4,
+          6.69
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 2.63,
+        "std": 1.18,
+        "values": [
+          1.54,
+          3.88,
+          2.47
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 1.58,
+        "std": 0.29,
+        "values": [
+          1.46,
+          1.9,
+          1.37
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 3.68,
+        "std": 2.13,
+        "values": [
+          1.61,
+          5.86,
+          3.56
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 99.93,
+        "std": 0.11,
+        "values": [
+          100.0,
+          100.0,
+          99.8
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.64,
+        "std": 0.22,
+        "values": [
+          1.66,
+          1.86,
+          1.42
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.58,
+        "std": 0.29,
+        "values": [
+          1.46,
+          1.9,
+          1.37
+        ]
+      }
+    },
+    "transformer_pp_nope": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 12.52,
+        "std": 1.76,
+        "values": [
+          10.79,
+          14.31,
+          12.45
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 19.73,
+        "std": 5.98,
+        "values": [
+          15.23,
+          26.51,
+          17.43
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 5.31,
+        "std": 2.83,
+        "values": [
+          6.35,
+          2.1,
+          7.47
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 10.8,
+        "std": 3.74,
+        "values": [
+          8.42,
+          15.11,
+          8.86
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 18.7,
+        "std": 8.57,
+        "values": [
+          13.09,
+          28.56,
+          14.45
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 2.9,
+        "std": 1.1,
+        "values": [
+          3.76,
+          1.66,
+          3.27
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 10.25,
+        "std": 4.13,
+        "values": [
+          7.62,
+          15.01,
+          8.13
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 18.1,
+        "std": 8.95,
+        "values": [
+          11.96,
+          28.37,
+          13.96
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 2.41,
+        "std": 0.81,
+        "values": [
+          3.27,
+          1.66,
+          2.29
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 5.31,
+        "std": 2.83,
+        "values": [
+          6.35,
+          2.1,
+          7.47
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 2.9,
+        "std": 1.1,
+        "values": [
+          3.76,
+          1.66,
+          3.27
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 2.41,
+        "std": 0.81,
+        "values": [
+          3.27,
+          1.66,
+          2.29
+        ]
+      }
+    },
+    "fox": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 99.96,
+        "std": 0.04,
+        "values": [
+          100.0,
+          99.93,
+          99.95
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 99.92,
+        "std": 0.07,
+        "values": [
+          100.0,
+          99.85,
+          99.9
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 98.57,
+        "std": 1.92,
+        "values": [
+          96.36,
+          99.46,
+          99.88
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 97.3,
+        "std": 3.9,
+        "values": [
+          92.82,
+          99.07,
+          100.0
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 99.84,
+        "std": 0.07,
+        "values": [
+          99.9,
+          99.85,
+          99.76
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 79.2,
+        "std": 3.98,
+        "values": [
+          77.78,
+          76.12,
+          83.69
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 61.04,
+        "std": 7.87,
+        "values": [
+          63.43,
+          52.25,
+          67.43
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 97.36,
+        "std": 4.52,
+        "values": [
+          92.14,
+          100.0,
+          99.95
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 99.92,
+        "std": 0.07,
+        "values": [
+          100.0,
+          99.85,
+          99.9
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 97.22,
+        "std": 3.82,
+        "values": [
+          92.82,
+          99.07,
+          99.76
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 61.04,
+        "std": 7.87,
+        "values": [
+          63.43,
+          52.25,
+          67.43
+        ]
+      }
+    },
+    "diff_attn": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 77.16,
+        "std": 38.14,
+        "values": [
+          98.36,
+          99.98,
+          33.13
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 80.0,
+        "std": 34.01,
+        "values": [
+          99.27,
+          100.0,
+          40.72
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 74.32,
+        "std": 42.26,
+        "values": [
+          97.46,
+          99.95,
+          25.54
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 22.15,
+        "std": 17.92,
+        "values": [
+          28.83,
+          35.77,
+          1.86
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 1.56,
+        "std": 0.37,
+        "values": [
+          1.22,
+          1.51,
+          1.95
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 42.74,
+        "std": 36.14,
+        "values": [
+          56.45,
+          70.02,
+          1.76
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 1.99,
+        "std": 1.36,
+        "values": [
+          1.0,
+          3.54,
+          1.42
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 1.19,
+        "std": 0.4,
+        "values": [
+          0.73,
+          1.37,
+          1.46
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 2.78,
+        "std": 2.54,
+        "values": [
+          1.27,
+          5.71,
+          1.37
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 74.32,
+        "std": 42.26,
+        "values": [
+          97.46,
+          99.95,
+          25.54
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.5,
+        "std": 0.27,
+        "values": [
+          1.22,
+          1.51,
+          1.76
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.16,
+        "std": 0.37,
+        "values": [
+          0.73,
+          1.37,
+          1.37
+        ]
+      }
+    },
+    "gated_deltanet": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 94.79,
+        "std": 2.15,
+        "values": [
+          92.87,
+          94.38,
+          97.12
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 95.54,
+        "std": 2.02,
+        "values": [
+          93.21,
+          96.78,
+          96.63
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 94.04,
+        "std": 3.1,
+        "values": [
+          92.53,
+          91.99,
+          97.61
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 69.76,
+        "std": 10.18,
+        "values": [
+          66.04,
+          61.96,
+          81.27
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 42.64,
+        "std": 18.96,
+        "values": [
+          37.06,
+          27.1,
+          63.77
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 96.88,
+        "std": 1.88,
+        "values": [
+          95.02,
+          96.83,
+          98.78
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 56.45,
+        "std": 8.79,
+        "values": [
+          52.78,
+          50.07,
+          66.48
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 16.18,
+        "std": 16.03,
+        "values": [
+          10.5,
+          3.76,
+          34.28
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 96.71,
+        "std": 1.83,
+        "values": [
+          95.07,
+          96.39,
+          98.68
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 93.72,
+        "std": 2.54,
+        "values": [
+          92.53,
+          91.99,
+          96.63
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 42.64,
+        "std": 18.96,
+        "values": [
+          37.06,
+          27.1,
+          63.77
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 16.18,
+        "std": 16.03,
+        "values": [
+          10.5,
+          3.76,
+          34.28
+        ]
+      }
+    },
+    "delta_softmax_k0": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 67.85,
+        "std": 55.68,
+        "values": [
+          100.0,
+          100.0,
+          3.56
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 67.5,
+        "std": 56.3,
+        "values": [
+          100.0,
+          100.0,
+          2.49
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 68.21,
+        "std": 55.06,
+        "values": [
+          100.0,
+          100.0,
+          4.64
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 66.37,
+        "std": 55.92,
+        "values": [
+          98.07,
+          99.24,
+          1.81
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 65.48,
+        "std": 55.32,
+        "values": [
+          96.29,
+          98.54,
+          1.61
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 67.27,
+        "std": 56.52,
+        "values": [
+          99.85,
+          99.95,
+          2.0
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 51.34,
+        "std": 42.28,
+        "values": [
+          72.51,
+          78.86,
+          2.66
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 34.72,
+        "std": 29.53,
+        "values": [
+          45.02,
+          57.71,
+          1.42
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 67.97,
+        "std": 55.48,
+        "values": [
+          100.0,
+          100.0,
+          3.91
+        ]
+      },
+      "hard_evict_in_dist_acc": {
+        "n": 3,
+        "mean": 67.86,
+        "std": 55.66,
+        "values": [
+          100.0,
+          100.0,
+          3.59
+        ]
+      },
+      "hard_evict_in_dist_cold_acc": {
+        "n": 3,
+        "mean": 67.5,
+        "std": 56.3,
+        "values": [
+          100.0,
+          100.0,
+          2.49
+        ]
+      },
+      "hard_evict_in_dist_hot_acc": {
+        "n": 3,
+        "mean": 68.23,
+        "std": 55.03,
+        "values": [
+          100.0,
+          100.0,
+          4.69
+        ]
+      },
+      "hard_evict_in_dist_kept_pct": {
+        "n": 3,
+        "mean": 41.2,
+        "std": 4.23,
+        "values": [
+          45.62,
+          40.81,
+          37.19
+        ]
+      },
+      "hard_evict_4x_acc": {
+        "n": 3,
+        "mean": 66.37,
+        "std": 55.9,
+        "values": [
+          98.05,
+          99.24,
+          1.83
+        ]
+      },
+      "hard_evict_4x_cold_acc": {
+        "n": 3,
+        "mean": 65.48,
+        "std": 55.32,
+        "values": [
+          96.29,
+          98.54,
+          1.61
+        ]
+      },
+      "hard_evict_4x_hot_acc": {
+        "n": 3,
+        "mean": 67.27,
+        "std": 56.48,
+        "values": [
+          99.8,
+          99.95,
+          2.05
+        ]
+      },
+      "hard_evict_4x_kept_pct": {
+        "n": 3,
+        "mean": 20.04,
+        "std": 6.93,
+        "values": [
+          15.28,
+          16.86,
+          28.0
+        ]
+      },
+      "hard_evict_8x_acc": {
+        "n": 3,
+        "mean": 51.36,
+        "std": 42.23,
+        "values": [
+          72.46,
+          78.88,
+          2.73
+        ]
+      },
+      "hard_evict_8x_cold_acc": {
+        "n": 3,
+        "mean": 34.7,
+        "std": 29.53,
+        "values": [
+          44.92,
+          57.76,
+          1.42
+        ]
+      },
+      "hard_evict_8x_hot_acc": {
+        "n": 3,
+        "mean": 68.02,
+        "std": 55.4,
+        "values": [
+          100.0,
+          100.0,
+          4.05
+        ]
+      },
+      "hard_evict_8x_kept_pct": {
+        "n": 3,
+        "mean": 12.32,
+        "std": 4.97,
+        "values": [
+          8.61,
+          10.38,
+          17.97
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 67.5,
+        "std": 56.3,
+        "values": [
+          100.0,
+          100.0,
+          2.49
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 65.48,
+        "std": 55.32,
+        "values": [
+          96.29,
+          98.54,
+          1.61
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 34.72,
+        "std": 29.53,
+        "values": [
+          45.02,
+          57.71,
+          1.42
+        ]
+      },
+      "hard_evict_in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 67.5,
+        "std": 56.3,
+        "values": [
+          100.0,
+          100.0,
+          2.49
+        ]
+      },
+      "hard_evict_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 65.48,
+        "std": 55.32,
+        "values": [
+          96.29,
+          98.54,
+          1.61
+        ]
+      },
+      "hard_evict_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 34.7,
+        "std": 29.53,
+        "values": [
+          44.92,
+          57.76,
+          1.42
+        ]
+      }
+    },
+    "delta_softmax": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 99.74,
+        "std": 0.41,
+        "values": [
+          99.27,
+          99.98,
+          99.98
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 99.53,
+        "std": 0.73,
+        "values": [
+          98.68,
+          99.95,
+          99.95
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 99.95,
+        "std": 0.08,
+        "values": [
+          99.85,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 91.98,
+        "std": 3.79,
+        "values": [
+          93.68,
+          94.63,
+          87.65
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 93.02,
+        "std": 5.21,
+        "values": [
+          87.5,
+          93.7,
+          97.85
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 90.95,
+        "std": 11.89,
+        "values": [
+          99.85,
+          95.56,
+          77.44
+        ]
+      },
+      "hard_evict_in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_hot_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_kept_pct": {
+        "n": 3,
+        "mean": 43.25,
+        "std": 1.89,
+        "values": [
+          42.72,
+          41.68,
+          45.36
+        ]
+      },
+      "hard_evict_4x_acc": {
+        "n": 3,
+        "mean": 99.75,
+        "std": 0.39,
+        "values": [
+          99.29,
+          99.98,
+          99.98
+        ]
+      },
+      "hard_evict_4x_cold_acc": {
+        "n": 3,
+        "mean": 99.53,
+        "std": 0.73,
+        "values": [
+          98.68,
+          99.95,
+          99.95
+        ]
+      },
+      "hard_evict_4x_hot_acc": {
+        "n": 3,
+        "mean": 99.97,
+        "std": 0.06,
+        "values": [
+          99.9,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_4x_kept_pct": {
+        "n": 3,
+        "mean": 22.45,
+        "std": 5.13,
+        "values": [
+          27.03,
+          16.9,
+          23.42
+        ]
+      },
+      "hard_evict_8x_acc": {
+        "n": 3,
+        "mean": 91.98,
+        "std": 3.74,
+        "values": [
+          93.63,
+          94.6,
+          87.7
+        ]
+      },
+      "hard_evict_8x_cold_acc": {
+        "n": 3,
+        "mean": 92.99,
+        "std": 5.26,
+        "values": [
+          87.4,
+          93.7,
+          97.85
+        ]
+      },
+      "hard_evict_8x_hot_acc": {
+        "n": 3,
+        "mean": 90.97,
+        "std": 11.83,
+        "values": [
+          99.85,
+          95.51,
+          77.54
+        ]
+      },
+      "hard_evict_8x_kept_pct": {
+        "n": 3,
+        "mean": 12.5,
+        "std": 0.38,
+        "values": [
+          12.61,
+          12.8,
+          12.07
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 99.53,
+        "std": 0.73,
+        "values": [
+          98.68,
+          99.95,
+          99.95
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 86.21,
+        "std": 8.21,
+        "values": [
+          87.5,
+          93.7,
+          77.44
+        ]
+      },
+      "hard_evict_in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 99.53,
+        "std": 0.73,
+        "values": [
+          98.68,
+          99.95,
+          99.95
+        ]
+      },
+      "hard_evict_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 86.21,
+        "std": 8.15,
+        "values": [
+          87.4,
+          93.7,
+          77.54
+        ]
+      }
+    }
+  },
+  "mqar_k256": {
+    "transformer_pp": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 99.98,
+        "std": 0.03,
+        "values": [
+          100.0,
+          99.95,
+          99.99
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 99.98,
+        "std": 0.03,
+        "values": [
+          100.0,
+          99.95,
+          100.0
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 99.98,
+        "std": 0.02,
+        "values": [
+          100.0,
+          99.95,
+          99.98
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 1.89,
+        "std": 0.18,
+        "values": [
+          1.76,
+          1.81,
+          2.1
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 1.76,
+        "std": 0.27,
+        "values": [
+          1.71,
+          1.51,
+          2.05
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 2.02,
+        "std": 0.18,
+        "values": [
+          1.81,
+          2.1,
+          2.15
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 2.32,
+        "std": 1.04,
+        "values": [
+          3.49,
+          1.51,
+          1.95
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 1.82,
+        "std": 0.32,
+        "values": [
+          1.81,
+          1.51,
+          2.15
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 2.82,
+        "std": 2.05,
+        "values": [
+          5.18,
+          1.51,
+          1.76
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 99.98,
+        "std": 0.02,
+        "values": [
+          100.0,
+          99.95,
+          99.98
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.76,
+        "std": 0.27,
+        "values": [
+          1.71,
+          1.51,
+          2.05
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.69,
+        "std": 0.16,
+        "values": [
+          1.81,
+          1.51,
+          1.76
+        ]
+      }
+    },
+    "transformer_pp_nope": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 7.01,
+        "std": 1.53,
+        "values": [
+          5.26,
+          7.65,
+          8.12
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 10.17,
+        "std": 4.24,
+        "values": [
+          6.42,
+          9.33,
+          14.77
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 3.85,
+        "std": 2.27,
+        "values": [
+          4.1,
+          5.98,
+          1.46
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 5.35,
+        "std": 3.11,
+        "values": [
+          4.08,
+          3.08,
+          8.89
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 8.98,
+        "std": 5.79,
+        "values": [
+          5.76,
+          5.52,
+          15.67
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 1.71,
+        "std": 0.94,
+        "values": [
+          2.39,
+          0.63,
+          2.1
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 4.73,
+        "std": 2.59,
+        "values": [
+          3.05,
+          3.42,
+          7.71
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 8.22,
+        "std": 4.95,
+        "values": [
+          4.25,
+          6.64,
+          13.77
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 1.24,
+        "std": 0.91,
+        "values": [
+          1.86,
+          0.2,
+          1.66
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 3.85,
+        "std": 2.27,
+        "values": [
+          4.1,
+          5.98,
+          1.46
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.71,
+        "std": 0.94,
+        "values": [
+          2.39,
+          0.63,
+          2.1
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.24,
+        "std": 0.91,
+        "values": [
+          1.86,
+          0.2,
+          1.66
+        ]
+      }
+    },
+    "fox": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 99.97,
+        "std": 0.02,
+        "values": [
+          99.96,
+          99.95,
+          99.99
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 99.93,
+        "std": 0.04,
+        "values": [
+          99.93,
+          99.9,
+          99.98
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 99.77,
+        "std": 0.21,
+        "values": [
+          99.85,
+          99.54,
+          99.93
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 99.64,
+        "std": 0.39,
+        "values": [
+          99.71,
+          99.22,
+          100.0
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 99.9,
+        "std": 0.08,
+        "values": [
+          100.0,
+          99.85,
+          99.85
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 86.55,
+        "std": 4.42,
+        "values": [
+          91.6,
+          84.64,
+          83.4
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 73.1,
+        "std": 8.84,
+        "values": [
+          83.2,
+          69.29,
+          66.8
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 99.93,
+        "std": 0.04,
+        "values": [
+          99.93,
+          99.9,
+          99.98
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 99.59,
+        "std": 0.33,
+        "values": [
+          99.71,
+          99.22,
+          99.85
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 73.1,
+        "std": 8.84,
+        "values": [
+          83.2,
+          69.29,
+          66.8
+        ]
+      }
+    },
+    "diff_attn": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 44.76,
+        "std": 49.43,
+        "values": [
+          3.96,
+          99.73,
+          30.6
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 35.06,
+        "std": 56.14,
+        "values": [
+          2.91,
+          99.88,
+          2.39
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 54.47,
+        "std": 47.44,
+        "values": [
+          5.0,
+          99.58,
+          58.81
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 1.53,
+        "std": 0.12,
+        "values": [
+          1.51,
+          1.66,
+          1.42
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 1.48,
+        "std": 0.39,
+        "values": [
+          1.71,
+          1.71,
+          1.03
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 1.58,
+        "std": 0.25,
+        "values": [
+          1.32,
+          1.61,
+          1.81
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 1.57,
+        "std": 0.52,
+        "values": [
+          1.83,
+          0.98,
+          1.9
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 1.63,
+        "std": 0.42,
+        "values": [
+          2.0,
+          1.17,
+          1.71
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 1.51,
+        "std": 0.67,
+        "values": [
+          1.66,
+          0.78,
+          2.1
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 34.96,
+        "std": 55.97,
+        "values": [
+          2.91,
+          99.58,
+          2.39
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.32,
+        "std": 0.29,
+        "values": [
+          1.32,
+          1.61,
+          1.03
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 1.38,
+        "std": 0.52,
+        "values": [
+          1.66,
+          0.78,
+          1.71
+        ]
+      }
+    },
+    "gated_deltanet": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 75.44,
+        "std": 2.74,
+        "values": [
+          76.81,
+          72.29,
+          77.23
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 79.85,
+        "std": 3.09,
+        "values": [
+          80.42,
+          76.51,
+          82.62
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 71.04,
+        "std": 2.66,
+        "values": [
+          73.19,
+          68.07,
+          71.85
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 46.48,
+        "std": 1.44,
+        "values": [
+          48.1,
+          45.97,
+          45.36
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 8.25,
+        "std": 2.81,
+        "values": [
+          11.47,
+          6.93,
+          6.35
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 84.7,
+        "std": 0.32,
+        "values": [
+          84.72,
+          85.01,
+          84.38
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 43.62,
+        "std": 0.23,
+        "values": [
+          43.58,
+          43.87,
+          43.41
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 2.08,
+        "std": 0.16,
+        "values": [
+          2.15,
+          2.2,
+          1.9
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 85.16,
+        "std": 0.34,
+        "values": [
+          85.01,
+          85.55,
+          84.91
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 71.04,
+        "std": 2.66,
+        "values": [
+          73.19,
+          68.07,
+          71.85
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 8.25,
+        "std": 2.81,
+        "values": [
+          11.47,
+          6.93,
+          6.35
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 2.08,
+        "std": 0.16,
+        "values": [
+          2.15,
+          2.2,
+          1.9
+        ]
+      }
+    },
+    "delta_softmax_k0": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 67.74,
+        "std": 55.85,
+        "values": [
+          100.0,
+          3.25,
+          99.96
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 67.66,
+        "std": 56.02,
+        "values": [
+          100.0,
+          2.98,
+          100.0
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 67.81,
+        "std": 55.68,
+        "values": [
+          100.0,
+          3.52,
+          99.93
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 66.96,
+        "std": 56.74,
+        "values": [
+          99.63,
+          1.44,
+          99.8
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 66.98,
+        "std": 56.99,
+        "values": [
+          99.85,
+          1.17,
+          99.9
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 66.94,
+        "std": 56.49,
+        "values": [
+          99.41,
+          1.71,
+          99.71
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 59.79,
+        "std": 49.55,
+        "values": [
+          83.86,
+          2.81,
+          92.7
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 51.81,
+        "std": 43.83,
+        "values": [
+          67.72,
+          2.25,
+          85.45
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 67.77,
+        "std": 55.78,
+        "values": [
+          100.0,
+          3.37,
+          99.95
+        ]
+      },
+      "hard_evict_in_dist_acc": {
+        "n": 3,
+        "mean": 67.77,
+        "std": 55.8,
+        "values": [
+          100.0,
+          3.33,
+          99.96
+        ]
+      },
+      "hard_evict_in_dist_cold_acc": {
+        "n": 3,
+        "mean": 67.68,
+        "std": 55.99,
+        "values": [
+          100.0,
+          3.03,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_hot_acc": {
+        "n": 3,
+        "mean": 67.85,
+        "std": 55.61,
+        "values": [
+          100.0,
+          3.64,
+          99.93
+        ]
+      },
+      "hard_evict_in_dist_kept_pct": {
+        "n": 3,
+        "mean": 36.05,
+        "std": 6.64,
+        "values": [
+          36.27,
+          29.31,
+          42.58
+        ]
+      },
+      "hard_evict_4x_acc": {
+        "n": 3,
+        "mean": 66.98,
+        "std": 56.73,
+        "values": [
+          99.66,
+          1.46,
+          99.8
+        ]
+      },
+      "hard_evict_4x_cold_acc": {
+        "n": 3,
+        "mean": 66.98,
+        "std": 56.99,
+        "values": [
+          99.85,
+          1.17,
+          99.9
+        ]
+      },
+      "hard_evict_4x_hot_acc": {
+        "n": 3,
+        "mean": 66.98,
+        "std": 56.48,
+        "values": [
+          99.46,
+          1.76,
+          99.71
+        ]
+      },
+      "hard_evict_4x_kept_pct": {
+        "n": 3,
+        "mean": 12.67,
+        "std": 2.26,
+        "values": [
+          10.7,
+          12.18,
+          15.13
+        ]
+      },
+      "hard_evict_8x_acc": {
+        "n": 3,
+        "mean": 59.75,
+        "std": 49.51,
+        "values": [
+          83.76,
+          2.81,
+          92.68
+        ]
+      },
+      "hard_evict_8x_cold_acc": {
+        "n": 3,
+        "mean": 51.73,
+        "std": 43.77,
+        "values": [
+          67.53,
+          2.25,
+          85.4
+        ]
+      },
+      "hard_evict_8x_hot_acc": {
+        "n": 3,
+        "mean": 67.77,
+        "std": 55.78,
+        "values": [
+          100.0,
+          3.37,
+          99.95
+        ]
+      },
+      "hard_evict_8x_kept_pct": {
+        "n": 3,
+        "mean": 7.21,
+        "std": 1.52,
+        "values": [
+          6.03,
+          6.68,
+          8.92
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 67.64,
+        "std": 55.99,
+        "values": [
+          100.0,
+          2.98,
+          99.93
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 66.76,
+        "std": 56.8,
+        "values": [
+          99.41,
+          1.17,
+          99.71
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 51.81,
+        "std": 43.83,
+        "values": [
+          67.72,
+          2.25,
+          85.45
+        ]
+      },
+      "hard_evict_in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 67.65,
+        "std": 55.97,
+        "values": [
+          100.0,
+          3.03,
+          99.93
+        ]
+      },
+      "hard_evict_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 66.78,
+        "std": 56.82,
+        "values": [
+          99.46,
+          1.17,
+          99.71
+        ]
+      },
+      "hard_evict_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 51.73,
+        "std": 43.77,
+        "values": [
+          67.53,
+          2.25,
+          85.4
+        ]
+      }
+    },
+    "delta_softmax": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "in_dist_hot_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 99.73,
+        "std": 0.32,
+        "values": [
+          99.9,
+          99.93,
+          99.37
+        ]
+      },
+      "extrapolate_4x_cold_acc": {
+        "n": 3,
+        "mean": 99.56,
+        "std": 0.47,
+        "values": [
+          99.8,
+          99.85,
+          99.02
+        ]
+      },
+      "extrapolate_4x_hot_acc": {
+        "n": 3,
+        "mean": 99.9,
+        "std": 0.17,
+        "values": [
+          100.0,
+          100.0,
+          99.71
+        ]
+      },
+      "extrapolate_8x_acc": {
+        "n": 3,
+        "mean": 97.04,
+        "std": 2.57,
+        "values": [
+          94.31,
+          97.39,
+          99.41
+        ]
+      },
+      "extrapolate_8x_cold_acc": {
+        "n": 3,
+        "mean": 94.47,
+        "std": 4.66,
+        "values": [
+          89.55,
+          95.02,
+          98.83
+        ]
+      },
+      "extrapolate_8x_hot_acc": {
+        "n": 3,
+        "mean": 99.61,
+        "std": 0.48,
+        "values": [
+          99.07,
+          99.76,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_cold_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_hot_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_kept_pct": {
+        "n": 3,
+        "mean": 40.88,
+        "std": 2.51,
+        "values": [
+          39.04,
+          39.87,
+          43.74
+        ]
+      },
+      "hard_evict_4x_acc": {
+        "n": 3,
+        "mean": 99.73,
+        "std": 0.32,
+        "values": [
+          99.9,
+          99.93,
+          99.37
+        ]
+      },
+      "hard_evict_4x_cold_acc": {
+        "n": 3,
+        "mean": 99.56,
+        "std": 0.47,
+        "values": [
+          99.8,
+          99.85,
+          99.02
+        ]
+      },
+      "hard_evict_4x_hot_acc": {
+        "n": 3,
+        "mean": 99.9,
+        "std": 0.17,
+        "values": [
+          100.0,
+          100.0,
+          99.71
+        ]
+      },
+      "hard_evict_4x_kept_pct": {
+        "n": 3,
+        "mean": 29.23,
+        "std": 14.09,
+        "values": [
+          43.46,
+          15.28,
+          28.95
+        ]
+      },
+      "hard_evict_8x_acc": {
+        "n": 3,
+        "mean": 97.04,
+        "std": 2.54,
+        "values": [
+          94.34,
+          97.39,
+          99.39
+        ]
+      },
+      "hard_evict_8x_cold_acc": {
+        "n": 3,
+        "mean": 94.48,
+        "std": 4.59,
+        "values": [
+          89.65,
+          95.02,
+          98.78
+        ]
+      },
+      "hard_evict_8x_hot_acc": {
+        "n": 3,
+        "mean": 99.59,
+        "std": 0.51,
+        "values": [
+          99.02,
+          99.76,
+          100.0
+        ]
+      },
+      "hard_evict_8x_kept_pct": {
+        "n": 3,
+        "mean": 25.0,
+        "std": 26.75,
+        "values": [
+          55.89,
+          10.05,
+          9.07
+        ]
+      },
+      "in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 99.56,
+        "std": 0.47,
+        "values": [
+          99.8,
+          99.85,
+          99.02
+        ]
+      },
+      "extrapolate_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 94.47,
+        "std": 4.66,
+        "values": [
+          89.55,
+          95.02,
+          98.83
+        ]
+      },
+      "hard_evict_in_dist_min_ch_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_4x_min_ch_acc": {
+        "n": 3,
+        "mean": 99.56,
+        "std": 0.47,
+        "values": [
+          99.8,
+          99.85,
+          99.02
+        ]
+      },
+      "hard_evict_8x_min_ch_acc": {
+        "n": 3,
+        "mean": 94.48,
+        "std": 4.59,
+        "values": [
+          89.65,
+          95.02,
+          98.78
+        ]
+      }
+    }
+  },
+  "scoped_scratchpad_b4": {
+    "transformer_pp": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 65.89,
+        "std": 8.2,
+        "values": [
+          68.75,
+          72.27,
+          56.64
+        ]
+      }
+    },
+    "transformer_pp_nope": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 70.05,
+        "std": 1.85,
+        "values": [
+          70.7,
+          67.97,
+          71.48
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 5.73,
+        "std": 1.63,
+        "values": [
+          3.91,
+          6.25,
+          7.03
+        ]
+      }
+    },
+    "fox": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 95.18,
+        "std": 1.97,
+        "values": [
+          97.27,
+          94.92,
+          93.36
+        ]
+      }
+    },
+    "diff_attn": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 46.09,
+        "std": 18.02,
+        "values": [
+          52.34,
+          25.78,
+          60.16
+        ]
+      }
+    },
+    "gated_deltanet": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "delta_softmax_k0": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 98.18,
+        "std": 2.22,
+        "values": [
+          98.83,
+          100.0,
+          95.7
+        ]
+      },
+      "hard_evict_in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_kept_pct": {
+        "n": 3,
+        "mean": 90.33,
+        "std": 8.46,
+        "values": [
+          83.98,
+          99.93,
+          87.08
+        ]
+      },
+      "hard_evict_in_dist_aborted_kept_pct": {
+        "n": 3,
+        "mean": 85.42,
+        "std": 12.67,
+        "values": [
+          76.08,
+          99.84,
+          80.34
+        ]
+      },
+      "hard_evict_in_dist_committed_kept_pct": {
+        "n": 3,
+        "mean": 93.59,
+        "std": 5.67,
+        "values": [
+          89.24,
+          100.0,
+          91.52
+        ]
+      },
+      "hard_evict_4x_acc": {
+        "n": 3,
+        "mean": 97.66,
+        "std": 3.1,
+        "values": [
+          98.83,
+          100.0,
+          94.14
+        ]
+      },
+      "hard_evict_4x_kept_pct": {
+        "n": 3,
+        "mean": 72.88,
+        "std": 20.32,
+        "values": [
+          60.74,
+          96.35,
+          61.57
+        ]
+      },
+      "hard_evict_4x_aborted_kept_pct": {
+        "n": 3,
+        "mean": 67.4,
+        "std": 23.76,
+        "values": [
+          54.01,
+          94.83,
+          53.35
+        ]
+      },
+      "hard_evict_4x_committed_kept_pct": {
+        "n": 3,
+        "mean": 79.6,
+        "std": 16.15,
+        "values": [
+          68.9,
+          98.18,
+          71.71
+        ]
+      }
+    },
+    "delta_softmax": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 99.35,
+        "std": 1.13,
+        "values": [
+          100.0,
+          98.05,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_kept_pct": {
+        "n": 3,
+        "mean": 99.9,
+        "std": 0.14,
+        "values": [
+          99.97,
+          100.0,
+          99.74
+        ]
+      },
+      "hard_evict_in_dist_aborted_kept_pct": {
+        "n": 3,
+        "mean": 99.97,
+        "std": 0.05,
+        "values": [
+          99.92,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_committed_kept_pct": {
+        "n": 3,
+        "mean": 99.86,
+        "std": 0.25,
+        "values": [
+          100.0,
+          100.0,
+          99.57
+        ]
+      },
+      "hard_evict_4x_acc": {
+        "n": 3,
+        "mean": 99.22,
+        "std": 1.03,
+        "values": [
+          100.0,
+          98.05,
+          99.61
+        ]
+      },
+      "hard_evict_4x_kept_pct": {
+        "n": 3,
+        "mean": 97.7,
+        "std": 1.87,
+        "values": [
+          96.69,
+          99.86,
+          96.55
+        ]
+      },
+      "hard_evict_4x_aborted_kept_pct": {
+        "n": 3,
+        "mean": 97.96,
+        "std": 3.45,
+        "values": [
+          93.98,
+          99.99,
+          99.9
+        ]
+      },
+      "hard_evict_4x_committed_kept_pct": {
+        "n": 3,
+        "mean": 97.37,
+        "std": 4.3,
+        "values": [
+          100.0,
+          99.7,
+          92.4
+        ]
+      }
+    }
+  },
+  "scoped_scratchpad_b4_budget": {
+    "transformer_pp": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 65.89,
+        "std": 8.2,
+        "values": [
+          68.75,
+          72.27,
+          56.64
+        ]
+      }
+    },
+    "delta_softmax_k0": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 98.31,
+        "std": 2.93,
+        "values": [
+          100.0,
+          100.0,
+          94.92
+        ]
+      },
+      "hard_evict_in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_kept_pct": {
+        "n": 3,
+        "mean": 44.31,
+        "std": 8.87,
+        "values": [
+          52.47,
+          34.86,
+          45.59
+        ]
+      },
+      "hard_evict_in_dist_aborted_kept_pct": {
+        "n": 3,
+        "mean": 36.32,
+        "std": 18.44,
+        "values": [
+          57.42,
+          28.29,
+          23.26
+        ]
+      },
+      "hard_evict_in_dist_committed_kept_pct": {
+        "n": 3,
+        "mean": 49.59,
+        "std": 10.54,
+        "values": [
+          49.19,
+          39.25,
+          60.32
+        ]
+      },
+      "hard_evict_4x_acc": {
+        "n": 3,
+        "mean": 98.18,
+        "std": 3.16,
+        "values": [
+          100.0,
+          100.0,
+          94.53
+        ]
+      },
+      "hard_evict_4x_kept_pct": {
+        "n": 3,
+        "mean": 14.24,
+        "std": 5.15,
+        "values": [
+          18.89,
+          8.7,
+          15.12
+        ]
+      },
+      "hard_evict_4x_aborted_kept_pct": {
+        "n": 3,
+        "mean": 8.1,
+        "std": 5.73,
+        "values": [
+          14.71,
+          5.1,
+          4.5
+        ]
+      },
+      "hard_evict_4x_committed_kept_pct": {
+        "n": 3,
+        "mean": 21.75,
+        "std": 7.84,
+        "values": [
+          23.98,
+          13.04,
+          28.23
+        ]
+      }
+    },
+    "delta_softmax": {
+      "in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "extrapolate_4x_acc": {
+        "n": 3,
+        "mean": 99.22,
+        "std": 0.78,
+        "values": [
+          99.22,
+          98.44,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_acc": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "hard_evict_in_dist_kept_pct": {
+        "n": 3,
+        "mean": 66.34,
+        "std": 8.56,
+        "values": [
+          69.99,
+          72.48,
+          56.56
+        ]
+      },
+      "hard_evict_in_dist_aborted_kept_pct": {
+        "n": 3,
+        "mean": 62.23,
+        "std": 10.1,
+        "values": [
+          73.88,
+          56.02,
+          56.8
+        ]
+      },
+      "hard_evict_in_dist_committed_kept_pct": {
+        "n": 3,
+        "mean": 69.09,
+        "std": 13.61,
+        "values": [
+          67.4,
+          83.47,
+          56.4
+        ]
+      },
+      "hard_evict_4x_acc": {
+        "n": 3,
+        "mean": 99.22,
+        "std": 0.78,
+        "values": [
+          99.22,
+          98.44,
+          100.0
+        ]
+      },
+      "hard_evict_4x_kept_pct": {
+        "n": 3,
+        "mean": 54.43,
+        "std": 14.34,
+        "values": [
+          64.3,
+          61.01,
+          37.99
+        ]
+      },
+      "hard_evict_4x_aborted_kept_pct": {
+        "n": 3,
+        "mean": 49.81,
+        "std": 15.31,
+        "values": [
+          64.44,
+          51.09,
+          33.89
+        ]
+      },
+      "hard_evict_4x_committed_kept_pct": {
+        "n": 3,
+        "mean": 60.05,
+        "std": 15.39,
+        "values": [
+          64.13,
+          73.0,
+          43.03
+        ]
+      }
+    }
+  }
+}

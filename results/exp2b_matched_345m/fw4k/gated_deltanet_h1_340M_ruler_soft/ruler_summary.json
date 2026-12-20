@@ -1,0 +1,19 @@
+{
+  "checkpoint": "checkpoints/345m_matched_backbone/gated_deltanet_h1_340M",
+  "ckpt_fingerprint": "9675a0af6bba960637c5feb4db1fdb22bdbcf7a31fa424804b788dff47580d64",
+  "mode": "soft",
+  "evict_eps": null,
+  "limit_samples": 500,
+  "s_niah_avg": {
+    "4096": 36.46666666666667,
+    "8192": 15.066666666666668,
+    "16384": 4.733333333333333
+  },
+  "mk_niah_1": {
+    "2048": 32.0,
+    "4096": 26.8,
+    "8192": 10.4
+  },
+  "kv_stats": {},
+  "mk_kv_stats": {}
+}

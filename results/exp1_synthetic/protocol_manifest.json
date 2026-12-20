@@ -1,0 +1,57 @@
+{
+  "protocol": "synth_v4_s1a_fix_3seed",
+  "scale_preset": "SYNTH_V4",
+  "backbone": "2L-D128-MHA4x4-Dff384 (GDN 2Lx2Hx32 -> R_tot=128)",
+  "task_mqar": "mqar_coaged (Global Co-Aged Interleaved MQAR-Overwrite, symmetric two-phase Stage-1a warmup for K>=64)",
+  "seed_retries": 0,
+  "git_commit_07": "8855d827a92a45b171558eda288ba979eac3fa58",
+  "src_tree_sha256": "c8c9c92333a78743b26f17afe3494b6f5f6172dfbcc96519ec1d0f410c8403e1",
+  "src_file_sha256": {
+    "__init__.py": "74844cd42d7cbd7eaffe7b09c8fd7b28817f3c03244cb55842b765517fed0077",
+    "cli.py": "393c0ac1ac8e4f7727ef1b7d9e36f8e5a05409e30bc6dae2a6ff8f4b2eaf7649",
+    "config.py": "936ce9418ca697801009595f7f942881a11e7ffc9b342edb21dd67f1bd2e9b81",
+    "eval_ext.py": "843b4d0de457f4da0a708c54ef4280fd45160e58830ea4e6a1e36f43d70d636d",
+    "eval_harness.py": "eb9df7889f82751ca38aa77d04c662ad53b26dd3ab1bc162e35025756c5c4f90",
+    "fla_bridge.py": "8eaee980c14bb4af8f074e6c9f81c25153c3b1945d75ad2f120f4f24ea09f50b",
+    "flame_train.py": "15be5afdc32c073ae5b6dc49fa61e6a9a099dd4072a630c14c916f82aa7eedaf",
+    "hf_model.py": "9bcff5a381be14313fcbcc6647b1140366bb5078a35fd00d61acc69371a7f60d",
+    "kernels.py": "4bca42f80cbb9e588652b9db1c3eb6bcebf9d27846b8a09cc8030428fc4584a5",
+    "layers.py": "4f4eb6f6a6e69da6ae62d7e85480204ebd8290e769f4364566ba1019115e97a6",
+    "losses.py": "59504542c0f4f2d741280c23f962eb3662909cf5f313c57dd5594687a56dc733",
+    "m4_audit.py": "971e05acce37cdc3103671488e6f43bfafe5e17a336a190e71ae1fc93a6df3ce",
+    "m5_data.py": "f66a397e985ee560f8d079e175a7e10c6e2394a82f7da7c72d8fe0e440ccb2af",
+    "m5_report.py": "7d642360a5395d1f39ef00310d6f094ebfc176005d664c3fa5a13d05d637148a",
+    "modeling.py": "842a0fd5ad768d605431bde2e33075aa9cc3ca747c297c8ce3cd4bde4bb8a65d",
+    "tasks.py": "b091b7e103cb92a6c015ddfb3105ad089ed15880cc1acc6d39674fac0c21e9ce",
+    "trainer.py": "5164755275bfa85a5bcfb39e4fc02f2c29e11a54565ec0532dca43837a04fdef"
+  },
+  "runner_script_sha256": "21020aa72a63321bdae26950d943c1bb004a0eb4148e3272dfad0ba88cc8fe80",
+  "physical_gpu": 1,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "val_mult": 1,
+  "lrs": [
+    0.0005,
+    0.001,
+    0.002
+  ],
+  "stage1a_high_k_warmup": {
+    "applies_to": "num_keys >= 64 (symmetric across all 7 architectures, same max_s1a <= 3600 cap)",
+    "phase_i": {
+      "key_pool_size": 16,
+      "active_keys": 4,
+      "batch_size": 256,
+      "stop_ce": 0.03
+    },
+    "phase_ii": {
+      "key_pool_size": "num_keys",
+      "active_keys": 16,
+      "batch_size": 128,
+      "stop_ce": 0.025
+    }
+  },
+  "torch_version": "2.11.0+cu128"
+}
