@@ -28,17 +28,40 @@
   <img src="assets/fig3_qwen35_9b_262k.png" width="98%" alt="Qwen3.5-9B-DeltaSoftmax 4K-262K Constant-Memory Scaling">
 </p>
 
-| Model | Pool Cap | LongBench&nbsp;v2 | Peak&nbsp;KV&nbsp;(MB) | EvalScope | 262K&nbsp;State |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Qwen3.5&#8209;9B&nbsp;(Full&nbsp;Memory) | Unbounded | 53.28% | 2,918/5,024 | 77.60% | 8,241&nbsp;MB |
-| Qwen3.5&#8209;9B&nbsp;(StreamingLLM) | 640&nbsp;MB | 38.77% | 638/640 | — | — |
-| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | Unlimited | **55.47%** | 3,003/5,183 | **80.13%** | 5,292&nbsp;MB&nbsp;(−43.8%) |
-| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | 2048&nbsp;MB | 54.87% | 1,745/2,048 | 78.86% | 2,097&nbsp;MB&nbsp;(3.9×,&nbsp;0.0&nbsp;B/tok) |
-| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | 640&nbsp;MB | 46.92% | 638/640 | — | **689&nbsp;MB**&nbsp;(12.0×,&nbsp;0.0&nbsp;B/tok) |
+| Model | Pool Cap | LongBench&nbsp;v2 | Peak&nbsp;KV&nbsp;(MB) | EvalScope | 128K&nbsp;RULER | 262K&nbsp;State |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Qwen3.5&#8209;9B&nbsp;(Full&nbsp;Memory) | Unbounded | 53.28% | 2,918/5,024 | 77.60% | 94.00% | 8,241&nbsp;MB |
+| Qwen3.5&#8209;9B&nbsp;(StreamingLLM) | 640&nbsp;MB | 38.77% | 638/640 | — | 28.25% | — |
+| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | Unlimited | **55.47%** | 3,003/5,183 | **80.13%** | — | 5,292&nbsp;MB&nbsp;(−43.8%) |
+| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | 2048&nbsp;MB | 54.87% | 1,745/2,048 | 78.86% | 78.99% | 2,097&nbsp;MB&nbsp;(3.9×,&nbsp;0.0&nbsp;B/tok) |
+| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax** | 640&nbsp;MB | 46.92% | 638/640 | — | **68.34%** | **689&nbsp;MB**&nbsp;(12.0×,&nbsp;0.0&nbsp;B/tok) |
 
-> BF16 evaluation via EvalScope 1.15.1 (5-task reasoning/instruction suite and LongBench v2 503 Qs with 32K Thinking CoT). On full 500-prompt 128K NVIDIA RULER (`lm-eval` 0.4.13, 6,500 prompts), 640 MB reaches 68.34% vs. 28.25% for StreamingLLM (2048 MB reaches 78.99% vs. 94.00% full memory).
+> BF16 evaluation via EvalScope 1.15.1 (5-task reasoning/instruction suite and LongBench v2 503 Qs with 32K Thinking CoT; at 640 MB under capacity pressure, HMMT Feb25/Nov25 score 66.67%/63.33%) and official 13-task 500-prompt NVIDIA RULER (`lm-eval` 0.4.13, 6,500 prompts/length).
 
-### 2. Matched-Backbone Pretraining (345M, 7.52B Tokens on FineWeb-Edu 4K)
+<details>
+<summary><b>Full 500-Prompt NVIDIA RULER (4K–128K) &amp; Controlled Ablations (2048 MB Pool)</b></summary>
+
+**Official 13-Task NVIDIA RULER (500 prompts/task · 6,500 prompts/length):**
+
+| Model Configuration | 4K | 8K | 16K | 32K | 64K | 128K |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Qwen3.5&#8209;9B&nbsp;(Full&nbsp;Memory) | 96.00 | 96.03 | 94.29 | 94.32 | 94.04 | 94.00 |
+| Qwen3.5&#8209;9B&nbsp;(StreamingLLM,&nbsp;640&nbsp;MB) | 96.00 | 96.13 | 94.31 | 61.42 | 37.61 | 28.25 |
+| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax&nbsp;(2048&nbsp;MB)** | 95.99 | 96.09 | 94.51 | 94.22 | 92.68 | 78.99 |
+| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax&nbsp;(640&nbsp;MB)** | 95.99 | 96.09 | 94.51 | **82.19** | **72.51** | **68.34** |
+
+**Controlled Ablations (2048 MB Pool, identical 140-step RLSE schedule where applicable):**
+
+| Variant (2048 MB Pool) | EvalScope&nbsp;5&#8209;Task | LB&nbsp;v2&nbsp;Med. | LB&nbsp;v2&nbsp;Long | LB&nbsp;v2&nbsp;Overall |
+| :--- | :---: | :---: | :---: | :---: |
+| **Qwen3.5&#8209;9B&#8209;DeltaSoftmax&nbsp;(Full&nbsp;RLSE)** | 78.86 | **51.63** | **49.07** | **54.87** |
+| w/o&nbsp;Teacher&nbsp;Attention&nbsp;(`λ_attn = 0`) | 79.11 | 41.40 | 43.52 | 49.70 |
+| w/o&nbsp;Survival&#8209;Time&nbsp;RoPE&nbsp;(Wall&#8209;Clock) | — | 47.44 | 46.30 | 52.29 |
+| GRPO&#8209;only&nbsp;Baseline | **79.59** | 46.98 | 46.30 | 52.09 |
+
+</details>
+
+### 2. Matched-Backbone Pretraining (345M &amp; 125M, FineWeb-Edu 4K)
 
 | Method | Params | FineWeb&nbsp;↓ | 4K&nbsp;KV&nbsp;↓ | WikiText&nbsp;↓ | 8&#8209;Task&nbsp;↑ | PG19&nbsp;16K&nbsp;↓ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -48,7 +71,20 @@
 | **Delta&#8209;Softmax** | 348.9M | 13.16/13.16 | 49.2% | 31.20/31.19 | 44.7/44.7% | 27.22/23.74 |
 | **Delta&#8209;Softmax&#8209;H&nbsp;(3:1)** | 405.8M | **12.45/12.45** | **11.9%** | **29.20/29.13** | **45.6/45.6%** | 22.70/22.62 |
 
-> Ours reports Soft Read / Hard Evict (ε = 0.01) from a single checkpoint. PG19 evaluates the full 100-book test split; on 4K RULER diverse essays (500 prompts), Delta-Softmax-H reaches 62.0% vs. 38.8% for Gated DeltaNet-H (3:1) and 11.2% for Gated DeltaNet.
+> 345M trains 7.52B Mistral-32K tokens; Ours reports Soft Read / Hard Evict (ε = 0.01) from one checkpoint. PG19 evaluates the full 100-book test split; on 4K RULER diverse essays (500 prompts), Delta-Softmax-H reaches 62.0% (UUID S-3: 25.6%) vs. 38.8% (2.0%) for Gated DeltaNet-H (3:1) and 11.2% (0.2%) for Gated DeltaNet. At the 125M matched-backbone scale (12L), Delta-Softmax-H (3:1, B = 16) achieves 18.51 PPL at 10.5% KV vs. 18.54 PPL at 25.0% KV for Gated DeltaNet-H (3:1) and 19.80 PPL for Transformer++, while B = 16 cuts pure Delta-Softmax training VRAM 44.0 → 17.3 GiB (+56% tok/s).
+
+### 3. Controlled Synthetic Mechanism Benchmarks (3-Seed Mean · Zero Retries)
+
+| Model (2L, GDN `R_tot = 128`) | K=32&nbsp;8×&nbsp;(3.1K) | K=128&nbsp;8×&nbsp;(12.3K) | K=256&nbsp;8×&nbsp;Cold/Hot&nbsp;(24.6K) | K=256&nbsp;Kept&nbsp;↓ | Scratchpad&nbsp;4× |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Transformer++ | 8.0% | 2.6% | 1.8 / 2.8% | 100.0% | 65.9% |
+| FoX | 51.4% | 79.2% | 73.1 / **100.0%** | 100.0% | 95.2% |
+| Differential&nbsp;Transformer | 10.2% | 2.0% | 1.6 / 1.5% | 100.0% | 46.1% |
+| Gated&nbsp;DeltaNet | **99.8%** | 56.5% | 2.1 / 85.2% | Linear | **100.0%** |
+| Delta&#8209;Softmax&nbsp;(`κ ≡ 0`,&nbsp;Hard) | 53.7% | 51.4% | 51.7 / 67.8% | 7.2% | 98.2% |
+| **Delta&#8209;Softmax&nbsp;(Hard&nbsp;Evict)** | 97.8% | **92.0%** | **94.5** / 99.6% | **25.0%** | 99.2% |
+
+> 3-seed mean across seeds 42–44 (`93/93` verified checkpoints). At `K = 256 = 2 R_tot` (`8×` extrapolation), Delta-Softmax retains 100.0% Layer-1 cold-key survival across all 9/9 checkpoints (`K = 32/128/256 × 3` seeds) and loses only `Δ = −0.4%` under cross-round overwrite shuffling (vs. `−6.4%` FoX and `−6.6%` Gated DeltaNet).
 
 ---
 
@@ -180,10 +216,10 @@ delta-softmax/
 │   ├── operator.py                   # Reference PyTorch Delta-Softmax & Survival-Time RoPE layer
 │   └── qwen35/                       # High-throughput paged Triton/Metal/PyTorch 9B runtime
 ├── results/
-│   ├── exp1_synthetic/               # MQAR-Overwrite (K=32/128/256, 8x) & Scoped Scratchpad JSONs
-│   ├── exp2_granularity_125m/        # Matched-backbone 125M granularity & hybrid ablation JSONs
-│   ├── exp2b_matched_345m/           # Matched-backbone 345M (7.52B tokens) pretraining & RULER JSONs
-│   └── exp3_retrofit_9b/             # Qwen3.5-9B-DeltaSoftmax 262K curves, EvalScope, LongBench v2 & RULER
+│   ├── exp1_synthetic/               # 3-seed MQAR-Overwrite (K=32/128/256, 8x), k=0, post-hoc audits & Scratchpad
+│   ├── exp2_granularity_125m/        # Matched-backbone 125M granularity & 2x2 hybrid ablation JSONs (incl. GDN-H 3:1)
+│   ├── exp2b_matched_345m/           # Matched-backbone 345M (7.52B tokens) pretraining, PG19 & 500-prompt RULER JSONs
+│   └── exp3_retrofit_9b/             # Qwen3.5-9B-DeltaSoftmax 262K curves, EvalScope, LongBench v2, RULER-500 & ablations
 ├── scripts/
 │   ├── demo_qwen35_9b_deltasoftmax.py
 │   └── build_paper_assets.py         # Deterministic generator for empirical paper tables and result figures
