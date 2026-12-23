@@ -147,8 +147,9 @@ def build_fig2b_kernel(out_path: Path) -> None:
         sp.set_linewidth(0.8)
     ax_in.set_facecolor((1.0, 1.0, 1.0, 0.94))
 
-    # Active cap wedge: center 28 deg, half-angle 32 deg -> [-4, 60]
-    th_c, th_h = 28.0, 32.0
+    # Active cap wedge centered strictly on erasure query u_tau (32 deg, half-angle 30 deg -> [2, 62])
+    au_deg = 32.0
+    th_c, th_h = au_deg, 30.0
     t1, t2 = np.deg2rad(th_c - th_h), np.deg2rad(th_c + th_h)
     wedge = mpatches.Wedge(
         (0, 0), 1.0, th_c - th_h, th_c + th_h,
@@ -164,9 +165,9 @@ def build_fig2b_kernel(out_path: Path) -> None:
     ax_in.plot([0, np.cos(t1)], [0, np.sin(t1)], color=SCHEME_A["erase"], ls="--", lw=0.75, alpha=0.75)
     ax_in.plot([0, np.cos(t2)], [0, np.sin(t2)], color=SCHEME_A["erase"], ls="--", lw=0.75, alpha=0.75)
 
-    # Vectors w_p (page key inside erase cap) and u_tau (erasure query)
-    aw = np.deg2rad(22.0)
-    au = np.deg2rad(46.0)
+    # Vectors u_tau (cone center) and w_p (page key inside erase cap)
+    aw = np.deg2rad(12.0)
+    au = np.deg2rad(au_deg)
     ax_in.annotate(
         "", xy=(np.cos(aw), np.sin(aw)), xytext=(0, 0),
         arrowprops=dict(arrowstyle="-|>", color=SCHEME_A["erase"], lw=1.1, mutation_scale=7),
@@ -182,8 +183,8 @@ def build_fig2b_kernel(out_path: Path) -> None:
     )
     ax_in.scatter([0], [0], color=SCHEME_A["ink"], s=8, zorder=4)
 
-    ax_in.text(1.08 * np.cos(aw) + 0.08, 1.08 * np.sin(aw) - 0.05, r"$\hat{w}_p$", color=SCHEME_A["erase_dark"], fontsize=8.0)
-    ax_in.text(1.06 * np.cos(au) - 0.02, 1.06 * np.sin(au) + 0.06, r"$\hat{u}_\tau$", color=SCHEME_A["ours_dark"], fontsize=8.0)
+    ax_in.text(1.08 * np.cos(aw) + 0.05, 1.08 * np.sin(aw) - 0.10, r"$\hat{w}_p$", color=SCHEME_A["erase_dark"], fontsize=8.0)
+    ax_in.text(1.06 * np.cos(au) + 0.04, 1.06 * np.sin(au) + 0.06, r"$\hat{u}_\tau$", color=SCHEME_A["ours_dark"], fontsize=8.0)
     ax_in.text(0.02, -1.42, "2D cosine cone", color=SCHEME_A["base"], fontsize=7.4, ha="center")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
