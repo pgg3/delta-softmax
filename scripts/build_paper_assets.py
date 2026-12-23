@@ -2216,9 +2216,9 @@ def build_fig1c_extrapolation(results_dir: Path, out_path: Path) -> None:
             return means, stds
 
         series_v4 = [
-            ("Delta-Softmax", *_ms3("delta_softmax", "hard_evict_8x_min_ch_acc"), SCHEME_A["ours"], "-", "o", 2.6),
-            ("Gated DeltaNet", *_ms3("gated_deltanet", "extrapolate_8x_min_ch_acc"), SCHEME_A["comp"], "--", "s", 2.1),
-            ("FoX", *_ms3("fox", "extrapolate_8x_min_ch_acc"), SCHEME_A["keep"], ":", "v", 2.0),
+            ("Delta-Softmax", *_ms3("delta_softmax", "hard_evict_8x_min_ch_acc"), SCHEME_A["ours"], "-", "o", 2.7),
+            ("Gated DeltaNet", *_ms3("gated_deltanet", "extrapolate_8x_min_ch_acc"), SCHEME_A["comp"], "--", "s", 2.0),
+            ("FoX", *_ms3("fox", "extrapolate_8x_min_ch_acc"), SCHEME_A["aux_a"], ":", "v", 2.0),
             ("Diff. Transformer", *_ms3("diff_attn", "extrapolate_8x_min_ch_acc"), SCHEME_A["aux"], "-.", "^", 1.85),
             ("Transformer++", *_ms3("transformer_pp", "extrapolate_8x_min_ch_acc"), SCHEME_A["base"], "--", "D", 1.85),
         ]
@@ -2240,9 +2240,9 @@ def build_fig1c_extrapolation(results_dir: Path, out_path: Path) -> None:
             return min(cold, hot) * 100.0
 
         series_v4 = [
-            ("Delta-Softmax", [_min_ch8(r32, "delta_softmax", True), _min_ch8(r128, "delta_softmax", True), _min_ch8(r256, "delta_softmax", True)], [0.0, 0.0, 0.0], SCHEME_A["ours"], "-", "o", 2.6),
-            ("Gated DeltaNet", [_min_ch8(r32, "gated_deltanet"), _min_ch8(r128, "gated_deltanet"), _min_ch8(r256, "gated_deltanet")], [0.0, 0.0, 0.0], SCHEME_A["comp"], "--", "s", 2.1),
-            ("FoX", [_min_ch8(r32, "fox"), _min_ch8(r128, "fox"), _min_ch8(r256, "fox")], [0.0, 0.0, 0.0], SCHEME_A["keep"], ":", "v", 2.0),
+            ("Delta-Softmax", [_min_ch8(r32, "delta_softmax", True), _min_ch8(r128, "delta_softmax", True), _min_ch8(r256, "delta_softmax", True)], [0.0, 0.0, 0.0], SCHEME_A["ours"], "-", "o", 2.7),
+            ("Gated DeltaNet", [_min_ch8(r32, "gated_deltanet"), _min_ch8(r128, "gated_deltanet"), _min_ch8(r256, "gated_deltanet")], [0.0, 0.0, 0.0], SCHEME_A["comp"], "--", "s", 2.0),
+            ("FoX", [_min_ch8(r32, "fox"), _min_ch8(r128, "fox"), _min_ch8(r256, "fox")], [0.0, 0.0, 0.0], SCHEME_A["aux_a"], ":", "v", 2.0),
             ("Diff. Transformer", [_min_ch8(r32, "diff_attn"), _min_ch8(r128, "diff_attn"), _min_ch8(r256, "diff_attn")], [0.0, 0.0, 0.0], SCHEME_A["aux"], "-.", "^", 1.85),
             ("Transformer++", [_min_ch8(r32, "transformer_pp"), _min_ch8(r128, "transformer_pp"), _min_ch8(r256, "transformer_pp")], [0.0, 0.0, 0.0], SCHEME_A["base"], "--", "D", 1.85),
         ]
@@ -2363,10 +2363,10 @@ def build_fig4_ckv9b_262k_curve(results_dir: Path, out_dir: Path, assets_dir: Pa
         (
             "Qwen3.5-9B-DeltaSoftmax (640MB)",
             [root / "main" / "curve_ckv9b_640mb_bf16.json"],
-            SCHEME_A["keep"],
+            SCHEME_A["ours_dark"],
             "-",
             "v",
-            2.25,
+            2.3,
         ),
     ]
 
@@ -2482,10 +2482,10 @@ def build_fig4_ckv9b_262k_curve(results_dir: Path, out_dir: Path, assets_dir: Pa
         f"Flat {c640_vram:.1f} GiB\n(0.0 B/tok)",
         xy=(262144, c640_vram),
         xytext=(106000, 14.35),
-        color=SCHEME_A["keep_dark"],
+        color=SCHEME_A["ours_dark"],
         fontsize=8.2,
         fontweight="bold",
-        arrowprops=dict(arrowstyle="->", color=SCHEME_A["keep"], lw=1.05, shrinkA=2, shrinkB=3),
+        arrowprops=dict(arrowstyle="->", color=SCHEME_A["ours_dark"], lw=1.05, shrinkA=2, shrinkB=3),
     )
     handles, labels = ax_vram.get_legend_handles_labels()
     fig_a.subplots_adjust(**panel_margins)
@@ -2512,7 +2512,7 @@ def build_fig4_ckv9b_262k_curve(results_dir: Path, out_dir: Path, assets_dir: Pa
         f"−{unl_red_pct:.1f}% slope\n(Unlimited)",
         xy=(262144, unl_gib_262),
         xytext=(162000, 2.52),
-        color="#3568B8",
+        color=SCHEME_A["ours_mid"],
         fontsize=7.9,
         fontweight="bold",
         arrowprops=dict(arrowstyle="->", color=SCHEME_A["ours_light"], lw=1.1, shrinkA=2, shrinkB=4),
@@ -2521,7 +2521,7 @@ def build_fig4_ckv9b_262k_curve(results_dir: Path, out_dir: Path, assets_dir: Pa
         40000,
         -0.24,
         f"Flat {c640_cache_mb:.0f} MB ({cache_ratio:.1f}× smaller)",
-        color=SCHEME_A["keep_dark"],
+        color=SCHEME_A["ours_dark"],
         fontsize=7.9,
         fontweight="bold",
     )
@@ -2588,10 +2588,10 @@ def build_fig4_ckv9b_262k_curve(results_dir: Path, out_dir: Path, assets_dir: Pa
         f"Flat {c640_vram:.1f} GiB\n(0.0 B/tok)",
         xy=(262144, c640_vram),
         xytext=(106000, 14.35),
-        color=SCHEME_A["keep_dark"],
+        color=SCHEME_A["ours_dark"],
         fontsize=8.2,
         fontweight="bold",
-        arrowprops=dict(arrowstyle="->", color=SCHEME_A["keep"], lw=1.05, shrinkA=2, shrinkB=3),
+        arrowprops=dict(arrowstyle="->", color=SCHEME_A["ours_dark"], lw=1.05, shrinkA=2, shrinkB=3),
     )
 
     for _, xs, _, cache_gib, _, kw in plotted:
@@ -2603,7 +2603,7 @@ def build_fig4_ckv9b_262k_curve(results_dir: Path, out_dir: Path, assets_dir: Pa
         f"−{unl_red_pct:.1f}% slope\n(Unlimited)",
         xy=(262144, unl_gib_262),
         xytext=(150000, 2.55),
-        color="#3568B8",
+        color=SCHEME_A["ours_mid"],
         fontsize=7.9,
         fontweight="bold",
         arrowprops=dict(arrowstyle="->", color=SCHEME_A["ours_light"], lw=1.1, shrinkA=2, shrinkB=4),
@@ -2612,7 +2612,7 @@ def build_fig4_ckv9b_262k_curve(results_dir: Path, out_dir: Path, assets_dir: Pa
         40000,
         -0.24,
         f"Flat {c640_cache_mb:.0f} MB ({cache_ratio:.1f}× smaller)",
-        color=SCHEME_A["keep_dark"],
+        color=SCHEME_A["ours_dark"],
         fontsize=7.9,
         fontweight="bold",
     )

@@ -1,4 +1,4 @@
-"""Unified Scheme A (Academic Cobalt & Vermilion) color palette and Matplotlib default-font style lock."""
+"""Unified Mathematical Plates palette (Single-Hue Blue Family + Neutral Baselines) and Matplotlib style lock."""
 
 from __future__ import annotations
 
@@ -6,37 +6,39 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 
 SCHEME_A: dict[str, str] = {
-    # Role 1: Ours / Delta-Softmax flagship family
-    "ours": "#1B56A8",          # Flagship Cobalt Blue (Delta-Softmax / 2048MB / Update trigger)
-    "ours_dark": "#133D7A",     # Deep Cobalt text/accent
-    "ours_light": "#6E9BE0",    # Soft Cobalt (Unlimited uncapped erasure)
-    "ours_bg": "#EEF4FC",       # Table oursrow & light box fill
+    # Role 1: Ours / Delta-Softmax single-hue Mathematical Blue ramp (aligned with webpage --accent #214F97)
+    "ours": "#214F97",          # Primary Mathematical Blue (Delta-Softmax / 2048MB / Update trigger)
+    "ours_dark": "#0F2A56",     # Deep Mathematical Navy (640MB tight constant pool / flagship text)
+    "ours_mid": "#3C6CB0",      # Readable medium-blue label for Unlimited slope annotation
+    "ours_light": "#78A2D4",    # Light Sky-Cobalt (Unlimited uncapped erasure)
+    "ours_bg": "#EDF3FA",       # Table oursrow & light box fill
 
-    # Role 2: Persistent 0-Decay / Keep / Tight Constant Pool (640MB)
-    "keep": "#0E8A72",          # Emerald Teal (Exact 0-decay / System prompt / 640MB 0.0 B/tok)
-    "keep_dark": "#0A6453",     # Deep Emerald text
-    "keep_bg": "#DCF4EE",       # Zero-decay band & Page Pool fill
+    # Role 2: Mechanism Diagrams ONLY — Persistent 0-Decay / Keep / System Prompt (aligned with --m-ok #2F6B50)
+    "keep": "#2F6B50",          # Restrained Mineral Forest Green (Exact 0-decay / System prompt / \cmark)
+    "keep_dark": "#1F4F39",     # Deep Mineral Green text
+    "keep_bg": "#E6F2EC",       # Zero-decay band & Page Pool fill
 
-    # Role 3: Selective Erasure / Outdated / Threshold Trigger
-    "erase": "#D14933",         # Vermilion Red-Orange (Outdated / Evicted / kappa cap)
-    "erase_dark": "#9E2F1D",    # Deep Vermilion arrow/text
-    "erase_bg": "#FDEAE6",      # Active cap wedge & ReLU^2 box fill
+    # Role 3: Selective Erasure / Outdated / Spherical Cap (aligned with cap-plate.js hot #BD4A16)
+    "erase": "#BD4A16",         # Terracotta Vermilion (Outdated / Evicted / kappa cap / \xmark)
+    "erase_dark": "#8E340B",    # Deep Terracotta arrow/text
+    "erase_bg": "#FBEDE6",      # Active cap wedge & ReLU^2 box fill
 
-    # Role 4: Competitors
-    "comp": "#D97706",          # Amber Gold (Gated DeltaNet)
-    "comp_dark": "#92400E",     # Deep Amber text (50% leak)
-    "comp_arrow": "#B45309",    # Amber arrow
-    "comp_bg": "#FEF3C7",       # 50% leak wedge fill
-    "aux": "#7E4A9E",           # Muted Plum (Diff. Transformer)
+    # Role 4: Restrained Low-Chroma Baselines & Competitors (never compete with Ours blue)
+    "comp": "#967652",          # Warm Ochre-Taupe (Gated DeltaNet)
+    "comp_dark": "#6E5234",     # Deep Ochre text (50% leak)
+    "comp_arrow": "#846644",    # Ochre arrow
+    "comp_bg": "#F5EFE6",       # Subtle warm parchment fill (50% leak wedge)
+    "aux_a": "#5E7F79",         # Muted Sage-Slate (FoX baseline)
+    "aux": "#82738F",           # Muted Dusty Mauve (Diff. Transformer baseline)
 
-    # Role 5: Full-Memory Reference Baselines & Neutral Canvas
-    "base": "#334155",          # Charcoal Slate (Full Memory / Transformer++ / Raw ReLU)
-    "spine": "#475569",         # Open axis spines & block borders
-    "muted": "#64748B",         # Secondary annotations & time arrows
-    "filler": "#8E9EB0",        # Neutral sequence filler blocks
-    "grid": "#E2E8F0",          # Subtle background grid
-    "border_light": "#CBD5E1",  # Inset / legend light frame
-    "ink": "#1E293B",           # Primary dark text
+    # Role 5: Full-Memory Reference Baselines & Ink Hierarchy (aligned with --ink/--body/--muted/--rule)
+    "base": "#525E6E",          # Charcoal Slate (Full Memory / Transformer++ / Raw ReLU)
+    "spine": "#323D4C",         # Open axis spines & block borders (--body)
+    "muted": "#596577",         # Secondary annotations & time arrows (--muted)
+    "filler": "#8896A6",        # Neutral sequence filler blocks
+    "grid": "#D7DCE0",          # Subtle background grid (--rule)
+    "border_light": "#C6CFD9",  # Inset / legend light frame
+    "ink": "#101925",           # Primary dark text (--ink)
 }
 
 

@@ -31,10 +31,11 @@ def build_fig1a_geometry(out_path: Path) -> None:
     c_keep = SCHEME_A["keep"]
     c_erase = SCHEME_A["erase"]
     c_erase_dark = SCHEME_A["erase_dark"]
-    c_token = "#7B8FA1"
+    c_token = SCHEME_A["filler"]
     c_spine = SCHEME_A["spine"]
     c_muted = SCHEME_A["muted"]
     c_ink = SCHEME_A["ink"]
+    c_border = SCHEME_A["border_light"]
 
     # ==================== Top 4-Item Legend ====================
     ly = 120.7
@@ -135,7 +136,7 @@ def build_fig1a_geometry(out_path: Path) -> None:
                         ax.add_patch(mpatches.Rectangle((x0, y0), bw, bh, facecolor="white", edgecolor="none", zorder=2))
                         ax.plot(
                             [x0 + 2.3, x0 + bw - 2.3], [y0 + 1.4, y0 + bh - 1.4],
-                            color="#CBD5E1", lw=0.75, zorder=3,
+                            color=c_border, lw=0.75, zorder=3,
                         )
                     else:
                         ax.add_patch(mpatches.Rectangle((x0, y0), bw, bh, facecolor=base_col, edgecolor="none", zorder=2))
@@ -144,7 +145,7 @@ def build_fig1a_geometry(out_path: Path) -> None:
 
                 # Inner vertical separator lines
                 if j > 0:
-                    sep_col = "#CBD5E1" if col_idx == 1 and (r - j) >= 2 else "#64748B"
+                    sep_col = c_border if col_idx == 1 and (r - j) >= 2 else c_muted
                     ax.plot([x0, x0], [y0, y0 + bh], color=sep_col, lw=0.45, zorder=3)
 
             # Crisp outer row frame
@@ -201,7 +202,7 @@ def build_fig1a_geometry(out_path: Path) -> None:
                     ax.add_patch(
                         mpatches.Rectangle(
                             (kx, kv_y), kv_w, kv_h,
-                            facecolor=fc, edgecolor="#CBD5E1", linewidth=0.65, linestyle=(0, (2.0, 1.3)),
+                            facecolor=fc, edgecolor=c_border, linewidth=0.65, linestyle=(0, (2.0, 1.3)),
                         )
                     )
                 else:
