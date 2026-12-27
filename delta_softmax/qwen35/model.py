@@ -860,7 +860,11 @@ class Qwen35DeltaSoftmaxForCausalLM(nn.Module):
         if hf_cfg.tie_word_embeddings and "lm_head.weight" not in loaded_keys and "model.embed_tokens.weight" in loaded_keys:
             hf_lm.lm_head.weight = hf_lm.model.embed_tokens.weight
 
-        hf_lm.model.rotary_emb = type(hf_lm.model.rotary_emb)(config=hf_cfg, device="cpu")
+        rotary_cls = type(hf_lm.model.rotary_emb)
+        try:
+            hf_lm.model.rotary_emb = rotary_cls(config=hf_cfg, device="cpu")
+        except TypeError:
+            hf_lm.model.rotary_emb = rotary_cls(config=hf_cfg)
         return hf_lm.to(device=device)
 
     @classmethod

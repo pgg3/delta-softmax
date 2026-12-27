@@ -132,6 +132,7 @@ def delta_softmax_page_log_mass(
 git clone https://github.com/pgg3/delta-softmax.git
 cd delta-softmax
 pip install -e ".[dev]"
+# Optional on NVIDIA GPUs (fused FLA Gated DeltaNet kernels): pip install -e ".[cuda]"
 
 # Verify operator invariants, 0.0 B/tok block-pool streaming, and all paper JSON artifacts
 pytest -q

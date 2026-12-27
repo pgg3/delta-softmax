@@ -279,3 +279,42 @@ def test_shared_pool_cross_layer_watermark_eviction_and_strict_erasure_loader(tm
         model.load_erasure_checkpoint(extra_p)
 
 
+def test_from_qwen35_checkpoint_and_transformers_5_27_compat(tmp_path: Path, monkeypatch) -> None:
+    from safetensors.torch import save_file
+    from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5ForCausalLM
+    import delta_softmax.qwen35.stateful_gdn as stateful_gdn
+
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    cfg = Qwen35DeltaSoftmaxConfig.from_json(REPO_ROOT / "configs" / "qwen35_tiny_smoke.json")
+    cfg.pool_mb = 0.25
+    hf_ref = Qwen3_5ForCausalLM(cfg.build_hf_text_config()).to(dtype=torch.float32)
+    raw_sd = {
+        f"model.language_model.{k[len('model.'):]}" if k.startswith("model.") else k: v.contiguous()
+        for k, v in hf_ref.state_dict().items()
+    }
+    if cfg.build_hf_text_config().tie_word_embeddings:
+        raw_sd.pop("lm_head.weight", None)
+    save_file(raw_sd, str(tmp_path / "model.safetensors"))
+    (tmp_path / "config.json").write_text(
+        (REPO_ROOT / "configs" / "qwen35_tiny_smoke.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+
+    loaded = Qwen35DeltaSoftmaxForCausalLM.from_qwen35_checkpoint(
+        tmp_path,
+        dsoft_cfg=cfg,
+        device=dev,
+        compute_dtype=torch.float32,
+        attach_lora=False,
+    )
+    loaded.eval()
+    loaded.init_static_runtime(device=dev, compute_dtype=torch.float32)
+    prompt = torch.randint(10, 200, (1, 64), dtype=torch.long, device=dev)
+
+    # Exercise fallback branch (no flash-linear-attention) even on CUDA under transformers >= 5.27
+    monkeypatch.setattr(stateful_gdn, "HAS_FLA_GDR", False)
+    out_ids, _ = loaded.prefill_and_generate_stream(prompt, max_new_tokens=4)
+    assert out_ids.shape == (1, 4)
+
+
+

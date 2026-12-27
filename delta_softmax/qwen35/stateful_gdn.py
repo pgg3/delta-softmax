@@ -413,8 +413,16 @@ class StatefulGatedDeltaNetWrapper(nn.Module):
             rec_fn = fla_fused_recurrent_gated_delta_rule
             chunk_fn = fla_chunk_gated_delta_rule
         else:
-            rec_fn = c.recurrent_gated_delta_rule if query.is_cuda else torch_recurrent_gated_delta_rule
-            chunk_fn = c.chunk_gated_delta_rule if query.is_cuda else torch_chunk_gated_delta_rule
+            rec_fn = (
+                getattr(c, "recurrent_gated_delta_rule", torch_recurrent_gated_delta_rule)
+                if query.is_cuda
+                else torch_recurrent_gated_delta_rule
+            )
+            chunk_fn = (
+                getattr(c, "chunk_gated_delta_rule", torch_chunk_gated_delta_rule)
+                if query.is_cuda
+                else torch_chunk_gated_delta_rule
+            )
 
         if seq_len == 1 and init_rec is not None:
             core_attn_out, last_rec = rec_fn(
