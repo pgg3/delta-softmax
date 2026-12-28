@@ -208,6 +208,25 @@ python scripts/demo_qwen35_9b_deltasoftmax.py \
 
 ---
 
+## Ecosystem Integrations
+
+- **HorizonKV NVMe L4 Cold Spill ([`ashhart/HKV`](https://github.com/ashhart/HKV) v0.5.1+, [`horizonkv/delta_softmax.py`](https://github.com/ashhart/HKV/blob/main/horizonkv/delta_softmax.py))**: Combines in-RAM `<think>` draft garbage collection (`0 B` SSD writes via Delta-Softmax) with lossless 4 KiB-aligned NVMe L4 spilling for un-erased persistent pages exceeding the fixed RAM pool cap—preserving hole-free Survival-Time RoPE retrieval (`0.000000` max `float32` logit diff when `n_cold_pages == 0`, `126` `<think>` pages GC'd in RAM + `3/3` verbatim passkey recall at `max_pages=16` / `8.54 MiB` active GPU KV vs. `0/3` without L4; see [ashhart/HKV#20](https://github.com/ashhart/HKV/issues/20)):
+  ```bash
+  pip install "git+https://github.com/pgg3/mlx-lm.git@feat/delta-softmax-qwen35" "git+https://github.com/ashhart/HKV.git"
+  ```
+  ```python
+  import horizonkv
+  from mlx_lm import load, generate
+
+  model, tokenizer = load("pgg3/Qwen3.5-9B-DeltaSoftmax-MLX-4bit")
+  horizonkv.attach(model, nvme_dir="/tmp/hkv_l4", max_pages=64, refresh_interval=16, sector_align=True)
+  print(generate(model, tokenizer, prompt="Summarize key facts across a long multi-turn session.", max_tokens=512))
+  ```
+- **Flash Linear Attention (`fla`)**: Upstream CUDA Triton operator Draft PR ([`fla-org/flash-linear-attention#2156`](https://github.com/fla-org/flash-linear-attention/pull/2156)).
+- **Apple Silicon `mlx-lm`**: Public fork with native `mx.fast.metal_kernel` and `DeltaSoftmaxPagedCache` ([`pgg3/mlx-lm@feat/delta-softmax-qwen35`](https://github.com/pgg3/mlx-lm/tree/feat/delta-softmax-qwen35)).
+
+---
+
 ## Repository Structure
 
 ```text
